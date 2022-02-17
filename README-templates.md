@@ -15,7 +15,7 @@ This is a README list all the individual cross service example for a given AWS S
 
 4. [Single cross-service example README](https://github.com/awsdocs/aws-doc-sdk-examples/wiki/single-cross-service-level-README-template)
 
-Customers will land on this from the Service Guides, similar to how the do for single-service examples. The should be immediately presented  a short description of the user case, and list of services that it uses. This could potentially be re-used (if possibly automatically) in the XML entities.
+Customers in an AWS Service or SDK guide are directed to this README if they choose the link to GitHub from a cross-service code example - for example from [Build a publish and subscription application that translates messages](https://docs.aws.amazon.com/sns/latest/dg/example_cross_SnsPublishSubscription_section.html).  The README is designed to enable customers to understand how to find and run examples.
 
 
 
