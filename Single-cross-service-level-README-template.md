@@ -1,5 +1,5 @@
 [Example](link to example] **<-- Delete this sentence from template**
-# [*Title, in the gerund form*]
+# [*Title of example, in the gerund form*]
 
 ## Overview
 *High-level description of the real-world use case addressed.*  **<-- Delete this sentence from template**
