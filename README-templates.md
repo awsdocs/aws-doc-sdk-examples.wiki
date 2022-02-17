@@ -6,7 +6,7 @@ Customers in an AWS Service or SDK guide are directed to this README if they cho
 
 2. [Language level folder README](https://github.com/awsdocs/aws-doc-sdk-examples/wiki/Language-level-README-template) 
 
-Customers in an AWS Service guide are directed to this README if they choose the link to GitHub from the top-level SDK information topic for example from (https://docs.aws.amazon.com/sns/latest/dg/sdk-general-information-section.html)[Using Amazon SNS with an AWS SDK].  The README is designed to enable customers with introductory information aboutthe code examples for that language. 
+Customers in an AWS Service guide are directed to this README if they choose the link to GitHub from the top-level SDK information topic for example from [Using Amazon SNS with an AWS SDK](https://docs.aws.amazon.com/sns/latest/dg/sdk-general-information-section.html).  The README is designed to enable customers with introductory information aboutthe code examples for that language. 
 
 
 3. Cross service level folder
