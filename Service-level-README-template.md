@@ -6,7 +6,7 @@ High-level description of the purpose of the folder
 A brief description of the service
 ## ⚠️ Important
 * Running this code might result in charges to your AWS account. 
-* Running the unit tests might result in charges to your AWS account. [optional]
+* Running the tests might result in charges to your AWS account.
 *  We recommend that you grant your code least privilege. At most, grant only the minimum permissions required to perform the task. For more information, see [Grant least privilege](https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html#grant-least-privilege). 
 * This code is not tested in every AWS Region. For more information, see [AWS Regional Services](https://aws.amazon.com/about-aws/global-infrastructure/regional-product-services).
 ## Code examples
@@ -23,7 +23,7 @@ A brief description of the service
 ### Prerequisites
 *If there are language level prerequisites (i.e. that apply to all examples) put them in the language level README, and link to it as one of the prerequisites for the service level.* **<-- Delete this sentence from template**
 ## Tests
-**Note**: Running unit tests might incur a cost.
+**Note**: * Running the tests might result in charges to your AWS account.
 
 *Minimum instructions required to run tests.* **<-- Delete this sentence from template**
 
