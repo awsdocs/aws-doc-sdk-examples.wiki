@@ -1,3 +1,4 @@
+[Example](link to example] **<-- Delete this sentence from template**
 # [*Title of example, in the gerund form*]
 
 ## Overview
