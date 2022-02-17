@@ -23,7 +23,7 @@
 ### Prerequisites
 *If there are language level prerequisites (i.e. that apply to all examples) put them in the language level README, and link to it as one of the prerequisites for the service level.* **<-- Delete this sentence from template**
 ## Tests
-**Note**: * Running the tests might result in charges to your AWS account.
+⚠️ Running the tests might result in charges to your AWS account.
 
 *Minimum instructions required to run tests.* **<-- Delete this sentence from template**
 
