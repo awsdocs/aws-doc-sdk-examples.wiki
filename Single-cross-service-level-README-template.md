@@ -33,7 +33,7 @@ If you created your resources using AWS CloudFormation, you can delete them by d
 ## Next steps
 Congratulations! You have [*description of what example achieves*].
 
-[*Describe other potentials uses cases for th skills they've learned.*]
+[*Describe other potentials uses cases for th skills they've learned.*] **<-- Delete this sentence from template**
 
 ## Additional resources
 * [*Cross-service examples*](*link to cross-services level README for the language*)
