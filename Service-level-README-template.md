@@ -23,11 +23,12 @@ A brief description of the service
 ### Prerequisites
 ## Tests
 **Note**: Running unit tests might incur a cost.
-Minimum instructions required to run tests. **<-- Delete this sentence from template**
+
+*Minimum instructions required to run tests.* **<-- Delete this sentence from template**
 
 ## Additional resources
 * [Service developer guide](link to developer guide)
 * [Service API reference guide](link to developer guide)
-* [SDK API reference guide](link t API reference guide) 
+* [SDK API reference guide](link to API reference guide) 
 
 Copyright Amazon.com, Inc. or its affiliates. All Rights Reserved. SPDX-License-Identifier: Apache-2.0
