@@ -1,9 +1,9 @@
 [Example](link to example] **<-- Delete this sentence from template**
 # [*short service name*] code examples for [*short SDK name*]
 ## Overview
-High-level description of the purpose of the folder
+*High-level description of the purpose of the folder*
 
-A brief description of the service
+*A brief description of the service*
 ## ⚠️ Important
 * Running this code might result in charges to your AWS account. 
 * Running the tests might result in charges to your AWS account.
@@ -12,11 +12,11 @@ A brief description of the service
 ## Code examples
 *Each section contain a list of the relevent type of code examples available for the service.* **<-- Delete this sentence from template**
 ### Single action
-* [Short description of code example, using gerund form of verb](relative link to code example)(API command)
+* [*Short description of code example, using gerund form of verb*](*relative link to code example*)(*API command*)
 ### Scenario
-* [Title of code example](relative link to code example)
+* [*Title of code example*](*relative link to code example*)
 ### Cross-service
-* [Title of code example](relative link to code example)
+* [*Title of code example*](*relative link to code example*)
 ## Running the examples
 *Minimum instructions required to run examples. This will vary from language to language.* **<-- Delete this sentence from template**
 
@@ -28,8 +28,8 @@ A brief description of the service
 *Minimum instructions required to run tests.* **<-- Delete this sentence from template**
 
 ## Additional resources
-* [Service developer guide](link to developer guide)
-* [Service API reference guide](link to developer guide)
-* [SDK API reference guide](link to API reference guide) 
+* [*Service developer guide*](*link to developer guide*)
+* [*Service API reference guide*](*link to developer guide*)
+* [*SDK API reference guide*](*link to API reference guide*) 
 
 Copyright Amazon.com, Inc. or its affiliates. All Rights Reserved. SPDX-License-Identifier: Apache-2.0
