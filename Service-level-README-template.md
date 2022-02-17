@@ -1,3 +1,4 @@
+[Example](link to example] **<-- Delete this sentence from template**
 # [*short service name*] code examples for [*short SDK name*]
 ## Overview
 *High-level description of the purpose of the folder*
