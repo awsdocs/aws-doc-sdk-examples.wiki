@@ -6,5 +6,4 @@
       <li><a href="https://github.com/awsdocs/aws-doc-sdk-examples/wiki/cross-service-level-README-template">Cross-service level README templates</a></li>
       <li><a href="https://github.com/awsdocs/aws-doc-sdk-examples/wiki/single-cross-service-level-README-template">Single cross-service level README templates</a></li>
     </ul>
-<li>Test</li>
 </ul>
