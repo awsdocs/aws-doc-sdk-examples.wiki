@@ -1,4 +1,4 @@
-[Example](link to example] **<-- Delete this sentence from template**
+[Example](link to example) **<-- Delete this sentence from template**
 # AWS SDK for [*language*] [*version*] code examples
 ## Overview
 The code examples in this topic show you how to use the AWS SDK for [*language*] [*version*] with AWS. 
