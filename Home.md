@@ -1,5 +1,4 @@
 <ul>
-<li><a href="https://github.com/awsdocs/aws-doc-sdk-examples/wiki">TOC</a></li>
 <li><a href="https://github.com/awsdocs/aws-doc-sdk-examples/wiki/About-Code-Examples">About Code Examples</a></li>
 <li><a href="https://github.com/awsdocs/aws-doc-sdk-examples/wiki/README-templates">README templates</a></li>
     <ul>
