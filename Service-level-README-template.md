@@ -18,9 +18,10 @@ A brief description of the service
 ### Cross-service
 * [Title of code example](relative link to code example)
 ## Running the examples
-*Minimum instructions required to run examples. This will vary from language to language, but should include a Prerequisites section. If there are language level prerequisites (i.e. that apply to all examples) put them in the language level README, and link to it as one of the prerequisites for the service level.* **<-- Delete this sentence from template**
+*Minimum instructions required to run examples. This will vary from language to language.* **<-- Delete this sentence from template**
 
 ### Prerequisites
+*If there are language level prerequisites (i.e. that apply to all examples) put them in the language level README, and link to it as one of the prerequisites for the service level.* **<-- Delete this sentence from template**
 ## Tests
 **Note**: Running unit tests might incur a cost.
 
