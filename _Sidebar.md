@@ -1,8 +1,11 @@
 <ul>
   <li><a href="https://github.com/awsdocs/aws-doc-sdk-examples/wiki/README-templates">README templates</a>
     <ul>
-      <li><a href="https://github.com/awsdocs/aws-doc-sdk-examples/wiki/Service-level-README-template">README templates</a></li>
-      <li>Sub-page two</li>
+      <li><a href="https://github.com/awsdocs/aws-doc-sdk-examples/wiki/Service-level-README-template">Service level README templates</a></li>
+      <li><a href="https://github.com/awsdocs/aws-doc-sdk-examples/wiki/Language-level-README-template">Language level README templates</a></li>
+      <li><a href="https://github.com/awsdocs/aws-doc-sdk-examples/wiki/cross-service-level-README-template">Cross-service level README templates</a></li>
+      <li><a href="https://github.com/awsdocs/aws-doc-sdk-examples/wiki/single-cross-service-level-README-template">Single cross-service level README templates</a></li>
+
     </ul>
 </li>
 </ul>
