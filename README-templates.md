@@ -1,6 +1,6 @@
 The READMEs for this repo are required to use a specific format.
 
-1. Service level folder README template
+1. [Service level folder README template](https://github.com/awsdocs/aws-doc-sdk-examples/wiki/Service-level-README-template)
  
 Customers in an AWS Service or SDK guide are directed to a service-level README if they choose the link to GitHub from a single action or scenario code example - for example from [Create an Amazon SNS topic using an AWS SDK](https://docs.aws.amazon.com/sns/latest/dg/example_sns_CreateTopic_section.html).  The README is designed to enable customers to scan the contents and grasp the context, and understand how to find and run examples.
 
