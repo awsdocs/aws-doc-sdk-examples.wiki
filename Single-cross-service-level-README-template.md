@@ -25,6 +25,7 @@
 Terminate all of the resources you create while going through this tutorial to ensure that you’re not charged.
 
 If you created your resources through the Amazon Management Console, or modified them by running hte app, you must use the console to delete.
+
 If you created your resources using AWS CloudFormation, you can delete them by deleting the stack. For more information, see [Deleting a stack on the AWS CloudFormation console](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/cfn-console-delete-stack.html).
 
 **Note**: By running the app you modified the table, and the bucket, so before you can delete the stack, you must delete these resources manually via the console before deleting the Stack.
