@@ -5,7 +5,7 @@ The code examples in this topic show you how to use the AWS SDK for [*language*]
 
 The AWS SDK for [*language*] [*version*] provides a [*language*] API for AWS infrastructure services. Using the SDK, you can build applications on top of Amazon S3, Amazon EC3, Amazon DynamoDB, and more.
 
-## Code examples
+## Types of code examples
 * **Single-service actions** - Code examples that show you how to call individual service functions.
 
 * **Single-service scenarios** - Code examples that show you how to accomplish a specific task by calling multiple functions within the same service.
