@@ -20,7 +20,7 @@
 
 ## Deleting the resources
 
-[*This section should walk the user step-by-step through deleting the resources using the CDK, or if they created them manually, just a reminder to delete them.*] **<-- Delete this sentence from template**
+*This section should walk the user step-by-step through deleting the resources using the CDK, or if they created them manually, just a reminder to delete them.* **<-- Delete this sentence from template**
 
 Terminate all of the resources you create while going through this tutorial to ensure that you’re not charged.
 
