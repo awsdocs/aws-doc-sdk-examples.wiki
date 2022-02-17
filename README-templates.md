@@ -9,10 +9,13 @@ Customers in an AWS Service or SDK guide are directed to this README if they cho
 Customers in an AWS Service guide are directed to this README if they choose the link to GitHub from the top-level SDK information topic for example from [Using Amazon SNS with an AWS SDK](https://docs.aws.amazon.com/sns/latest/dg/sdk-general-information-section.html).  The README is designed to enable customers with introductory information about the code examples for that language. 
 
 
-3. Cross service level folder
+3. [Cross service level folder README](https://github.com/awsdocs/aws-doc-sdk-examples/wiki/cross-service-level-README-template)
 
+This is a README list all the individual cross service example for a given AWS SDK language.
 
-4. Single cross service example
+4. [Single cross-service example README](https://github.com/awsdocs/aws-doc-sdk-examples/wiki/single-cross-service-level-README-template)
+
+Customers will land on this from the Service Guides, similar to how the do for single-service examples. The should be immediately presented  a short description of the user case, and list of services that it uses. This could potentially be re-used (if possibly automatically) in the XML entities.
 
 
 
