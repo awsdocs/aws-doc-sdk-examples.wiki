@@ -13,7 +13,7 @@
 ### Prerequisites
 
 ### Creating the resources 
-*Writer has choice e.g. CDK, console, SDK - but should be comprehensive and not miss any steps. If using console, images are a good idea* **<-- Delete this sentence from template** **<-- Delete this sentence from template**
+*Writer has choice e.g. CDK, console, SDK - but should be comprehensive and not miss any steps. If using console, images are a good idea* **<-- Delete this sentence from template** 
 
 ## Building the code
 *Varies by language, and will clearly illustrate the workflow of building the app. Should include descriptions of code not included a code comments in actual examples.* **<-- Delete this sentence from template**
