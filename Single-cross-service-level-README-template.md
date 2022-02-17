@@ -13,15 +13,21 @@
 ### Prerequisites
 
 ### Creating the resources 
-*Writer has choice e.g. CDK, console, SDK - but should be comprehensive and not miss any steps. If using console, images are a good idea* **<-- Delete this sentence from template**
+*Writer has choice e.g. CDK, console, SDK - but should be comprehensive and not miss any steps. If using console, images are a good idea* **<-- Delete this sentence from template** **<-- Delete this sentence from template**
 
 ## Building the code
-*Varies by language, and will clearly illustrate the workflow of building the app. Should include descriptions of code not included a code comments in actual examples.*
+*Varies by language, and will clearly illustrate the workflow of building the app. Should include descriptions of code not included a code comments in actual examples.* **<-- Delete this sentence from template**
 
 ## Deleting the resources
 
-[*This section should walk the user step-by-step through deleting the resources using the CDK, or if they created them manually, just a reminder to delete them.*]
+[*This section should walk the user step-by-step through deleting the resources using the CDK, or if they created them manually, just a reminder to delete them.*] **<-- Delete this sentence from template**
 
+Terminate all of the resources you create while going through this tutorial to ensure that you’re not charged.
+
+If you created your resources through the Amazon Management Console, delete them through the console.
+If you created your resources using AWS CloudFormation, you can delete them by deleting the stack.
+
+Note: By running the app you modified the table, and the bucket, so before you can delete the stack, you must delete these resources manually via the console before deleting the Stack.
 
 ## Next steps
 Congratulations! You have [*description of what example achieves*].
