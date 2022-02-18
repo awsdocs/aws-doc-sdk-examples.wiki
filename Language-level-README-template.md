@@ -3,7 +3,7 @@
 ## Overview
 The code examples in this topic show you how to use the AWS SDK for [*language*] [*version*] with AWS. 
 
-The AWS SDK for [*language*] [*version*] provides a [*language*] API for AWS infrastructure services. Using the SDK, you can build applications on top of Amazon S3, Amazon EC3, Amazon DynamoDB, and more.
+The AWS SDK for [*language*] [*version*] provides a [*language*] API for AWS infrastructure services. Using the SDK, you can build applications on top of Amazon S3, Amazon EC2, Amazon DynamoDB, and more.
 
 ## Types of code examples
 * **Single-service actions** - Code examples that show you how to call individual service functions.
@@ -25,7 +25,7 @@ Cross-service examples are located in the [*cross-services folder*](*link to cro
 
 
 ### Prerequisites
-List prerequisites that apply to all examples. **<-- Delete this sentence from template**
+*List prerequisites that apply to all examples.* **<-- Delete this sentence from template**
 
 ## Tests
 **Note**: Running the tests might result in charges to your AWS account.
