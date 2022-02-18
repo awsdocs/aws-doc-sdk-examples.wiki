@@ -2,9 +2,9 @@
 # AWS SDK for [*language*] [*version*] cross-service examples 
 
 ## Overview
-This README lists the cross-service examples available for the AWS SDK for [*language*] [*version*]. Each folder in this directory contains the following cross-services examples. A README in each folder describes how to run the example.
+This README lists the cross-service examples available for the AWS SDK for [*language*] [*version*]. Each folder in this directory contains the following cross-service examples. A README in each folder describes how to run the example.
 
-A cross-service example is an application that work across multiple AWS services using the AWS SDK for [*language*] [*version*].
+A cross-service example is an application that works across multiple AWS services using the AWS SDK for [*language*] [*version*].
 
 
 ## ⚠️ Important
