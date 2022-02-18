@@ -12,7 +12,8 @@
 
 ### Prerequisites
 *List prerequisites.* **<-- Delete this sentence from template**
-### Creating the resources 
+
+## Creating the resources 
 *Writer has choice e.g. CDK, console, SDK - but should be comprehensive and not miss any steps. If using console, images are a good idea* **<-- Delete this sentence from template** 
 
 ## Building the code
