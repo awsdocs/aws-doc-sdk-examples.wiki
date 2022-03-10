@@ -7,6 +7,7 @@ This document explains:
 - [WHOES code examples are tested](#whoes-code-examples-are-tested)
 - [WHEN we test code examples](#when-we-test-code-examples)
 - [Linters run on check in](#linters-run-on-check-in)
+- [Recommended Unit test frameworks](#recommended-unit-test-frameworks)
 
 ### Terminology in this document
 
