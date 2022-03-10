@@ -1,4 +1,4 @@
-**TLDR**: We expect integration tests for single operation examples and scenario examples, and unit tests for cross-service examples. All code will be automatically linted, and tests will be run during pull requests. 
+**TLDR**: We expect integration tests for single operation examples and scenario examples, and unit tests for cross-service examples. All submitted code is automatically linted, and the assigned reviewer is responsible for checking that all code has test sufficient that the code runs as expected. 
 
 This document explains:
 - [HOW to write code example tests](#how-we-test-code-examples)
@@ -71,18 +71,19 @@ This [Go unit test example](https://github.com/awsdocs/aws-doc-sdk-examples/blob
 
 * We add tests to our code examples before we publish them. There are different testing requirements for each of single-operation, scenario, and cross-service examples.
 * On GitHub PR checkin we run a language-specific linters against all code to ensure it compiles/passes against newly submitted code.
-* On GitHub PR checkin we run all unit tests for all languages.
-* We schedule and run all tests, including integration tests, on a regular cadence (daily, weekly, etc. to be determined).
+* (Stretch goal) On GitHub PR checkin we run all unit tests for all languages.
+* (Stretch goal)We schedule and run all tests, including integration tests, on a regular cadence (daily, weekly, etc. to be determined).
 
 ## WHOES code examples are tested
 
-Should external contributors be held to these standards? Is there different cases for AWS internal contributors vs. the team, and AWS vs. external?
-Mimimum should be that linting is required.
-Tests nice-to-have, but it should language owners’ responsiblity to ensure the unit test coverage good (so a good intergration test should be good enough from an external contributor, but its v.basic the language owner can/should improve it)
+Code without tests is not merged to this repo. However, if you cannot provide tests, the assigned reviewer will work with you to resolve the issue.
+At a mimimum all submitted code should be linted.
+
 
 ## WHEN we test code examples
+Currently, the assigned reviewer is responsible for checking that all code has test sufficient that the code runs as expected.
 
-Eventually, the goal is to have all unit tests, new integration tests, and linters on new code run whenever we create a new PR into main. This will ensure that all code moving forward adheres to our standards. However, this does not give us good confidence that old code has not broken. Therefore, we have another goal of having all tests run on a weekly basis. These should run over the weekend and give a report for the on-call person to parse on Monday mornings. Any problems found with the full report can be created and assigned to the appropriate people.
+Eventually, out goal is to have all unit tests, new integration tests, and linters on new code run whenever we create a new PR into main. This will ensure that all code moving forward adheres to our standards. In addition, we have another goal of having all tests run on a weekly basis to ensure the code is up-to-date with underlying dependancies.  
 
 
 ## Linters run on check in
