@@ -109,7 +109,7 @@ The following lint tools are run against code submitted to the repo.
 
 
 
-## Recommended Unit test frameworks
+## Recommended unit test frameworks
 
 | Language   | Unit test tool              | License used            |
 |------------|-----------------------------|-------------------------|
