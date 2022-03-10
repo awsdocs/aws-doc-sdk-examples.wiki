@@ -1,6 +1,6 @@
 <ul>
 <li><a href="https://github.com/awsdocs/aws-doc-sdk-examples/wiki/About-Code-Examples">About Code Examples</a></li>
-<li><a href="https://github.com/awsdocs/aws-doc-sdk-examples/wiki/code-quality-guidelines-testing-and-linting">Code quality guidelines - testing and linting</a></li>
+<li><a href="https://github.com/awsdocs/aws-doc-sdk-examples/wiki/Code-quality-guidelines---testing-and-linting">Code quality guidelines - testing and linting</a></li>
 <li><a href="https://github.com/awsdocs/aws-doc-sdk-examples/wiki/writing-code-comments">Code comment guidelines</a></li>
 <li><a href="https://github.com/awsdocs/aws-doc-sdk-examples/wiki/README-templates">README templates</a></li>
     <ul>
