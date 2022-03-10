@@ -48,9 +48,9 @@ Unit testing elements of cross-service examples is important to verify that your
 
 A few examples of places where unit tests are important:
 
-* A function that counts the number of words in a report
-* A function that finds words that contain the given letters (like a scrabble searcher)
-* Text formatting
+* A function that counts the number of words in a report.
+* A function that finds words that contain the given letters (like a scrabble searcher).
+* Text formatting.
 * Parsing the EXIF data out of a photo (Note: while most people would use an external library, it’s still important to verify you’re accessing the EXIF data correctly once you have it.)
 
 Most of these examples fall into the category of “sorting and searching data”.
@@ -62,10 +62,10 @@ This [Go unit test example](https://github.com/awsdocs/aws-doc-sdk-examples/blob
 
 ## WHY we test code examples
 
-* To demonstrate to internal stakeholders that our code works and they can feel safe including it in their documentation and recommending it to customers
-* To reduce and ideally eliminate instances of publishing code that doesn’t work
-* To ensure our examples won’t stop working without us noticing
-* To demonstrate to our customers how they can test examples that use AWS services
+* To demonstrate to internal stakeholders that our code works and they can feel safe including it in their documentation and recommending it to customers.
+* To reduce and ideally eliminate instances of publishing code that doesn’t work.
+* To ensure our examples won’t stop working without us noticing.
+* To demonstrate to our customers how they can test examples that use AWS services.
 
 ## WHERE we test code examples
 
