@@ -1,12 +1,11 @@
 *TLDR*: We expect integration tests for single operation examples and scenario examples, and unit tests for cross-service examples. All code will be automatically linted, and tests will be run during pull requests. 
 
 This document explains:
-
+- [HOW to write code example tests](#how-we-test-code-examples)
 - [WHY we test code examples](#why-we-test-code-examples)
 - [WHERE we test code examples](#where-we-test-code-examples)
 - [WHOES code examples are tested](#whoes-code-examples-are-tested)
 - [WHEN we test code examples](#when-we-test-code-examples)
-- [HOW we test code examples](#how-we-test-code-examples)
 
 
 ### Terminology in this document
@@ -16,30 +15,6 @@ This document explains:
 - *Integration test* - modules of code to verify how systems interact with each other. They can confirm endpoints are live and how we use them is correct. This is a more expensive and thorough form of testing than unit testing. For integration tests you should only test what you can control/edit, and mock anything you can’t.
 - *Linting* - the automated checking of your source code for programmatic and stylistic errors. See https://quip-amazon.com/kcHIA4caB6lM for information on your languages’ recommended linting tools.
 - *Unit testing framework* - software tools to support writing and running unit tests. See https://quip-amazon.com/kcHIA4caB6lM for information on your languages’ recommended unit testing framework.
-
-## WHY we test code examples
-
-* To demonstrate to internal stakeholders that our code works and they can feel safe including it in their documentation and recommending it to customers
-* To reduce and ideally eliminate instances of publishing code that doesn’t work
-* To ensure our examples won’t stop working without us noticing
-* To demonstrate to our customers how they can test examples that use AWS services
-
-## WHERE we test code examples
-
-* We add tests to our code examples before we publish them. There are different testing requirements for each of single-operation, scenario, and cross-service examples.
-* On GitHub PR checkin we run a language-specific linters against all code to ensure it compiles/passes against newly submitted code.
-* On GitHub PR checkin we run all unit tests for all languages.
-* We schedule and run all tests, including integration tests, on a regular cadence (daily, weekly, etc. to be determined).
-
-## WHOES code examples are tested
-
-Should external contributors be held to these standards? Is there different cases for AWS internal contributors vs. the team, and AWS vs. external?
-Mimimum should be that linting is required.
-Tests nice-to-have, but it should language owners’ responsiblity to ensure the unit test coverage good (so a good intergration test should be good enough from an external contributor, but its v.basic the language owner can/should improve it)
-
-## WHEN we test code examples
-
-Eventually, the goal is to have all unit tests, new integration tests, and linters on new code run whenever we create a new PR into main. This will ensure that all code moving forward adheres to our standards. However, this does not give us good confidence that old code has not broken. Therefore, we have another goal of having all tests run on a weekly basis. These should run over the weekend and give a report for the on-call person to parse on Monday mornings. Any problems found with the full report can be created and assigned to the appropriate people.
 
 ## HOW we test code examples
 
@@ -86,3 +61,29 @@ Code (https://github.com/awsdocs/aws-doc-sdk-examples/blob/main/gov2/cross_servi
 The code helps fill in several structures, each possible forms of the kind of SQS message that could come to the app. The unit test makes sure that for given known good samples of message, the messages are identified and broken up appropriately. 
 
 What these unit tests could use more of is negative examples: Situations where bad input should be caught, intentionally feeding bad data into the code to make sure it handles failure gracefully.
+
+
+## WHY we test code examples
+
+* To demonstrate to internal stakeholders that our code works and they can feel safe including it in their documentation and recommending it to customers
+* To reduce and ideally eliminate instances of publishing code that doesn’t work
+* To ensure our examples won’t stop working without us noticing
+* To demonstrate to our customers how they can test examples that use AWS services
+
+## WHERE we test code examples
+
+* We add tests to our code examples before we publish them. There are different testing requirements for each of single-operation, scenario, and cross-service examples.
+* On GitHub PR checkin we run a language-specific linters against all code to ensure it compiles/passes against newly submitted code.
+* On GitHub PR checkin we run all unit tests for all languages.
+* We schedule and run all tests, including integration tests, on a regular cadence (daily, weekly, etc. to be determined).
+
+## WHOES code examples are tested
+
+Should external contributors be held to these standards? Is there different cases for AWS internal contributors vs. the team, and AWS vs. external?
+Mimimum should be that linting is required.
+Tests nice-to-have, but it should language owners’ responsiblity to ensure the unit test coverage good (so a good intergration test should be good enough from an external contributor, but its v.basic the language owner can/should improve it)
+
+## WHEN we test code examples
+
+Eventually, the goal is to have all unit tests, new integration tests, and linters on new code run whenever we create a new PR into main. This will ensure that all code moving forward adheres to our standards. However, this does not give us good confidence that old code has not broken. Therefore, we have another goal of having all tests run on a weekly basis. These should run over the weekend and give a report for the on-call person to parse on Monday mornings. Any problems found with the full report can be created and assigned to the appropriate people.
+
