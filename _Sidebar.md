@@ -1,6 +1,8 @@
 <ul>
 <li><a href="https://github.com/awsdocs/aws-doc-sdk-examples/wiki">TOC</a></li>
 <li><a href="https://github.com/awsdocs/aws-doc-sdk-examples/wiki/About-Code-Examples">About Code Examples</a></li>
+<li><a href="https://github.com/awsdocs/aws-doc-sdk-examples/wiki/Code-quality-guidelines---testing-and-linting">Code quality guidelines - testing and linting</a></li>
+<li><a href="https://github.com/awsdocs/aws-doc-sdk-examples/wiki/writing-code-comments">Code comment guidelines</a></li>
 <li><a href="https://github.com/awsdocs/aws-doc-sdk-examples/wiki/README-templates">README templates</a></li>
     <ul>
       <li><a href="https://github.com/awsdocs/aws-doc-sdk-examples/wiki/Service-level-README-template">Service level README templates</a></li>
@@ -8,6 +10,4 @@
       <li><a href="https://github.com/awsdocs/aws-doc-sdk-examples/wiki/cross-service-level-README-template">Cross-service level README templates</a></li>
       <li><a href="https://github.com/awsdocs/aws-doc-sdk-examples/wiki/single-cross-service-level-README-template">Single cross-service level README templates</a></li>
     </ul>
-<li><a href="https://github.com/awsdocs/aws-doc-sdk-examples/wiki/code-quality-guidelines-testing-and-linting">Code quality guidelines - testing and linting</a></li>
-<li><a href="https://github.com/awsdocs/aws-doc-sdk-examples/wiki/writing-code-comments">Code comment guidelines</a></li>
 </ul>
