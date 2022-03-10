@@ -7,6 +7,6 @@ Excessive code comments can make the code more difficult to follow. To mitigate 
 Here are some examples:
 
 * [Ruby code example](https://github.com/awsdocs/aws-doc-sdk-examples/blob/main/ruby/example_code/iam/scenario_create_user_assume_role.rb) - Code that is human-readable and includes functional comments
-* [Go code example](https://github.com/restic/restic/blob/master/internal/walker/walker.go) - Code that tells what it's doing (not so much how __it's doing it), but is written in a human-readable fashion
+* [Go code example](https://github.com/restic/restic/blob/master/internal/walker/walker.go) - Code that tells what it's doing (not so much how it's doing it), but is written in a human-readable fashion
 * [Rust code example](https://github.com/awsdocs/aws-doc-sdk-examples/blob/70ae75d4d4af950f9fca99ef6080f5fa4a09c655/rust_dev_preview/s3/src/bin/s3-getting-started.rs#L68) - Very human-readable code
 
