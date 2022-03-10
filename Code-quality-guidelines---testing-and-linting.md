@@ -1,4 +1,4 @@
-**TLDR**: We expect integration tests for single operation examples and scenario examples, and unit tests for cross-service examples. All submitted code is automatically linted, and the assigned reviewer is responsible for checking that all code has test sufficient that the code runs as expected. 
+**TLDR**: We expect integration tests for single operation examples and scenario examples, and unit tests for cross-service examples. All submitted code is automatically linted, and the assigned reviewer is responsible for checking for sufficient test coverage. 
 
 This document explains:
 - [HOW to write code example tests](#how-we-test-code-examples)
