@@ -29,6 +29,7 @@ Single operation API calls which aren’t covered by scenarios should still have
 We recommend using integration tests that test the relationship between services in your example, using mocking for those you cannot edit/control.  
 
 Integration tests rely on external code and test that any relationships to dependencies are set up correctly. Because of this, integration tests should be written and run with caution, as they may incur costs. This is especially true in case they fail and leave resources running that might be racking up charges. Integration test insure that your code properly “integrates” with specific dependencies. It is usually beneficial to test *as few dependencies at a time as possible*. This reduces scope of each test and reduces the chance that one dependency will give a false negative result because of the failure of a separate process.
+
 **Example 1**
 This [PHP S3 test example](https://github.com/awsdocs/aws-doc-sdk-examples/blob/main/php/example_code/s3/s3_basics/S3BasicsTests.php) simply runs the scenario as if it were a user. Because the scenario was designed with testing in mind and runs completely automatically (as long as credentials are setup correctly), this is the most simple form of creating a Scenario test.
 
