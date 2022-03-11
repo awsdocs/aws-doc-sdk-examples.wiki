@@ -10,7 +10,7 @@ There are three types of examples of AWS SDK usage in this repo:
 
 ## Publishing examples
 Most of the examples in the repo are automatically included by the AWS SDK Code Examples team in the relevant [AWS SDK and Services developer guides](https://docs.aws.amazon.com/). For example:
-- [Create an Amazon SNS topic using an AWS](SDKhttps://docs.aws.amazon.com/sns/latest/dg/example_sns_CreateTopic_section.html)
+- [Create an Amazon SNS topic using an AWS SDK](https://docs.aws.amazon.com/sns/latest/dg/example_sns_CreateTopic_section.html)
 - [Detect people and objects in a video with Amazon Rekognition using an AWS SDK](https://docs.aws.amazon.com/rekognition/latest/dg/example_cross_RekognitionVideoDetection_section.html)
 
 ## Contributing examples
