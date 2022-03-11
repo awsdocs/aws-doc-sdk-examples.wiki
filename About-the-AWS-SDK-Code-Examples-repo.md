@@ -14,7 +14,7 @@ Most of the examples in the repo are automatically included in the relevant [AWS
 - [https://docs.aws.amazon.com/rekognition/latest/dg/example_cross_RekognitionVideoDetection_section.html](Detect people and objects in a video with Amazon Rekognition using an AWS SDK)
 
 ## Contributing examples
-See [https://github.com/awsdocs/aws-doc-sdk-examples/blob/main/CONTRIBUTING.md](Contributing guidelines)
+See [Contributing guidelines](https://github.com/awsdocs/aws-doc-sdk-examples/blob/main/CONTRIBUTING.md).
 
 
 
