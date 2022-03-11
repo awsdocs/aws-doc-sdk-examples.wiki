@@ -91,21 +91,19 @@ Eventually, our goal is to have all unit tests, new integration tests, and linte
 ## Linters run on check-in
 The following lint tools are run against code submitted to the repo. 
 
-| Language   | Unit test tool              | License used            |
+| Language   | Lint tool                   | License used            |
 |------------|-----------------------------|-------------------------|
-| CLI        | shUnit2                     | Apache License 2.0 - OK |
-| C++        | CTest (included with CMake) |                         |
-| C#         | xUnit, Moq                  | Apache License 2.0      |
-| DotNet     |                             |                         |
-| Go         | go test                     |                         |
-| Java       | JUnit5                      |                         |
-| JavaScript | Jest                        |                         |
-| PHP        | PHPUnit                     |                         |
-| PowerShell | Pester                      |                         |
-| Python     | pytest                      | MIT License             |
+| C++        | cpp-lint / clang-format     |                         |
+| C#(.Net)   | dotnet-format / clang-format |                         |
+| Go         | golangci-lint               |                         |
+| Java       | checkstyle                  |                         |
+| JavaScript | esLint                      |                         |
+| Kotlin| ktlint |                         |
+| PHP        | PHP built-in linter / PHP CodeSniffer|                         |
+| Python     | pylint                      |             |
 | Ruby       | RSpec                       |                         |
-| Rust       | cargo test                  |                         |
-|            |                             |                         |
+| Rust       | cargo clippy/ cargo fmt|                         |
+
 
 
 
@@ -113,13 +111,13 @@ The following lint tools are run against code submitted to the repo.
 
 | Language   | Unit test tool              | License used            |
 |------------|-----------------------------|-------------------------|
-| CLI        | shUnit2                     | Apache License 2.0 - OK |
 | C++        | CTest (included with CMake) |                         |
 | C#         | xUnit, Moq                  | Apache License 2.0      |
 | DotNet     |                             |                         |
 | Go         | go test                     |                         |
 | Java       | JUnit5                      |                         |
 | JavaScript | Jest                        |                         |
+| Kotlin | JUnit5                        |                         |
 | PHP        | PHPUnit                     |                         |
 | PowerShell | Pester                      |                         |
 | Python     | pytest                      | MIT License             |
