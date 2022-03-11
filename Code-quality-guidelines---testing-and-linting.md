@@ -89,6 +89,7 @@ Eventually, our goal is to have all unit tests, new integration tests, and linte
 
 
 ## Linters run on check-in
+Automatically checks your source code for programmatic and stylistic errors.
 The following lint tools are run against code submitted to the repo. 
 
 | Language   | Lint tool                   | License used            |
