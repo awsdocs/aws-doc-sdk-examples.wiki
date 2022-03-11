@@ -1,5 +1,5 @@
 <ul>
-<li><a href="https://github.com/awsdocs/aws-doc-sdk-examples/wiki">TOC</a></li>
+<li><a href="https://github.com/awsdocs/aws-doc-sdk-examples/wiki">Home (Wiki TOC)</a></li>
 <li><a href="https://github.com/awsdocs/aws-doc-sdk-examples/wiki/About-the-AWS-SDK-Code-Examples-repo">About the AWS SDK Code Examples repo</a></li>
 <li><a href="https://github.com/awsdocs/aws-doc-sdk-examples/wiki/Code-quality-guidelines---testing-and-linting">Code quality guidelines - testing and linting</a></li>
 <li><a href="https://github.com/awsdocs/aws-doc-sdk-examples/wiki/Code-comment-guidelines">Code comment guidelines</a></li>
