@@ -1,8 +1,6 @@
-Cross-service examples charter
-
 Cross-service examples walk AWS customers through a use case that typically involves creating a sample app that invokes multi AWS Services.
 
-Please observe the following guidelines when creating cross-service examples:
+## Guidelines
 
 1. Break your example down into a series of steps with as much detail as possible. 
 2. You are free to select the technology to implement your solution. However, do not use dead tech. 
