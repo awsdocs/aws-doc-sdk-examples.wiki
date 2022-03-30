@@ -13,7 +13,7 @@ Cross-service examples walk AWS customers through a use case that typically invo
 7. The reviewer assigned to your PR with include your example in the doucmentation. 
 
 
-*More information*
+## Additional information
 
 The purpose of a cross service example is to walk AWS customers through a use case that typically involves creating a sample app that invokes multi AWS Services. You can think of these as a story or a recipe. A cross-service example must be broken down into a series of steps where once the user follows all of the steps, they will have the running app or solution. 
 
