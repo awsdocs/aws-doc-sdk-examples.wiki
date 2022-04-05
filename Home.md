@@ -2,6 +2,7 @@
 <li><a href="https://github.com/awsdocs/aws-doc-sdk-examples/wiki/About-the-AWS-SDK-Code-Examples-repo">About the AWS SDK Code Examples repo</a></li>
 <li><a href="https://github.com/awsdocs/aws-doc-sdk-examples/wiki/Code-quality-guidelines---testing-and-linting">Code quality guidelines - testing and linting</a></li>
 <li><a href="https://github.com/awsdocs/aws-doc-sdk-examples/wiki/Code-comment-guidelines">Code comment guidelines</a></li>
+<li><a href="https://github.com/awsdocs/aws-doc-sdk-examples/wiki/Cross-service-example-guidelines"</a>Cross-service example guidelines</li>
 <li><a href="https://github.com/awsdocs/aws-doc-sdk-examples/wiki/README-templates">README templates</a></li>
     <ul>
       <li><a href="https://github.com/awsdocs/aws-doc-sdk-examples/wiki/Service-level-README-template">Service level README templates</a></li>
