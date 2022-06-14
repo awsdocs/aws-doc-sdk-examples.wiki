@@ -11,11 +11,15 @@
 * This code is not tested in every AWS Region. For more information, see [AWS Regional Services](https://aws.amazon.com/about-aws/global-infrastructure/regional-product-services).
 ## Code examples
 *Each section contains a list of the relevant types of code examples available for the service.* **<-- Delete this sentence from template**
-### Single action
+
+### Single actions
+Code excerpts that show you how to call individual service functions.
 * [*Short description of code example, using gerund form of verb*](*relative link to code example*)(*API command*)
-### Scenario
+### Scenarios
+Code examples that show you how to accomplish a specific task by calling multiple functions within the same service.
 * [*Title of code example*](*relative link to code example*)
 ### Cross-service
+Sample applications that work across multiple AWS services.
 * [*Title of code example*](*relative link to code example*)
 ## Running the examples
 *Minimum instructions required to run examples. This varies from language to language.* **<-- Delete this sentence from template**
