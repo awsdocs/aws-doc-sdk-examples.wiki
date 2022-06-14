@@ -18,7 +18,7 @@ Code excerpts that show you how to call individual service functions.
 ### Scenarios
 Code examples that show you how to accomplish a specific task by calling multiple functions within the same service.
 * [*Title of code example*](*relative link to code example*)
-### Cross-service
+### Cross-service examples
 Sample applications that work across multiple AWS services.
 * [*Title of code example*](*relative link to code example*)
 ## Running the examples
