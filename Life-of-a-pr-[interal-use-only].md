@@ -16,6 +16,8 @@ The oncall-reviewer checks the Cloud Build on your DevDesktop, ensuring:
 * when all is correct, the oncall-reviewer uses the `Approve` feature of GitHub. Otherwise, needed changes can be requested using the `Request changes` feature on GitHub.
 ​​​​​​​​​​​​​​Text editor suggests changed via the `Request changes` feature of GitHub. Assignee/owner of the PR will make the changes and add status/has-text-review when complete.
 Test reviewer reviews tests for standards, then adds status/has-testing-review label when tests are accepted.
+
 Note: If there are significant changes required, the author should move it back to In Progress.
+
 PR creator makes any necessary changes and moves the PR to the Done pipeline, then notifies the OnCall dev that PR is ready for merge.
 The current OnCall decides which PR in the Done pipeline to merge next and double checks that it has a successful OnCall review, has a text edit if necessary, and has a test review if necessary. If any of these things appear missing, the OnCall follows up with the PR owner. If significant changes still need to be made in order to merge the PR, it should be moved back to the Review pipeline.
