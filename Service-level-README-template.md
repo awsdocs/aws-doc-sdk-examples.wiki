@@ -14,7 +14,6 @@
 
 ### Single actions
 Code excerpts that show you how to call individual service functions.
-* [*Short description of code example, using gerund form of verb*](*relative link to code example*)(*API command*)
 * [*Abbreviated title of code example (to match SOS), using imperative form of verb*](*relative link to code example*)(*API command*)
 ### Scenarios
 Code examples that show you how to accomplish a specific task by calling multiple functions within the same service.
