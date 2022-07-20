@@ -3,7 +3,7 @@
 ## Overview
 *High-level description of the purpose of the folder*
 
-*A brief description of the service*
+*Service blurb, taken from the landing page for the service, such as [S3](https://docs.aws.amazon.com/s3/?id=docs_gateway). For longer blurbs, use only the first 1 - 2 sentences.*
 ## ⚠️ Important
 * Running this code might result in charges to your AWS account. 
 * Running the tests might result in charges to your AWS account.
