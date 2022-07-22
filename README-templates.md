@@ -18,4 +18,14 @@ This README lists all the individual cross-service examples for a given AWS SDK 
 Customers in an AWS service guide or SDK guide are directed to this README if they choose the GitHub link from a cross-service code example, such as [Build a publish and subscription application that translates messages](https://docs.aws.amazon.com/sns/latest/dg/example_cross_SnsPublishSubscription_section.html). This README is designed to help customers find and run examples.
 
 
+===
+
+These README's are actually agendas:
+
+1. [Sprint Demo agenda](https://github.com/awsdocs/aws-doc-sdk-examples/wiki/sprint-demo-agenda)
+1. [Sprint Planning agenda](https://github.com/awsdocs/aws-doc-sdk-examples/wiki/sprint-planning-agenda)
+1. [Sprint Retro agenda](https://github.com/awsdocs/aws-doc-sdk-examples/wiki/sprint-retro-agenda)
+
+
+
 
