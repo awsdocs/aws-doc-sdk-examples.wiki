@@ -1,5 +1,3 @@
-# Story Time agenda
-
 ## Focus
 Fleshing out stories in the sprint backlog.
 
