@@ -1,13 +1,7 @@
-## Focus
-Fleshing out stories in the sprint backlog.
-
-## Scope
-Anything except stuff in the Current Sprint. E.g. icebox is OK.
-
-## Duration/Frequency
-1 hour, weekly.
-
----
+# Key details
+1. **Focus**: Fleshing out stories in the sprint backlog.
+2. **Scope**: Anything except stuff in the Current Sprint. E.g. icebox is OK.
+3. **Duration/Frequency**: 1 hour, weekly.
 
 # Before the meeting
 1. Your stories are up-to-date
