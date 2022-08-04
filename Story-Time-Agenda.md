@@ -17,6 +17,6 @@
 
 # Resources
 * [Product backlog grooming video](https://www.youtube.com/watch?v=77TT6KNWrc0)
-* [Planning Poker video](https://www.youtube.com/watch?v=KSLLdblcWfA) video)
+* [Planning Poker video](https://www.youtube.com/watch?v=KSLLdblcWfA)
 
 <img width="519" alt="image" src="https://user-images.githubusercontent.com/108086978/182916559-a168ca59-a61e-4403-bd93-350948836d65.png">
