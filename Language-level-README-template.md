@@ -12,6 +12,7 @@ The AWS SDK for [*language*] [*version*] provides a [*language*] API for AWS inf
 
 * **Cross-service examples** - Sample applications that work across multiple AWS services.
 
+### Finding code examples
 Single-service actions and scenarios are organized by AWS service in the [*example_code folder*](*link to example folder*). A README in each folder lists and describes how to run the examples.
 
 Cross-service examples are located in the [*cross-services folder*](*link to cross-services folder*). A README in each folder describes how to run the example.
