@@ -1,4 +1,5 @@
-# PR creator responsiblities
+# PR creator responsiblities for team members
+* for handling externally created PRs, see the section at the bottom of this page
 
 1. Create a Cloud Build on your DevDesktop before you create the PR. This enables you and the reviewers to see the content as it will be published. For more information, see [Building and verifying examples](https://w.amazon.com/bin/view/AWSDocs/CodeExamples/Team/SOS/#HBuildingandverifyingexamples).  
 
@@ -32,3 +33,12 @@
 > 10. The current OnCall decides which PR in the **Done** pipeline to merge next and double checks that it has a successful OnCall review, has a text edit if necessary, and has a test review if necessary. If any of these things appear missing, the OnCall follows up with the PR owner. If significant changes still need to be made in order to merge the PR, it should be moved back to the **Review** pipeline.
 
 **Note**: The text editor doesn't re-review text after requesting changes. This can cause their status on GitHub to be orange when PR is merged. There only needs to be at least one team member's green checkmark to merge the PR.
+
+# Externally created PRs
+> 1. The oncall will review unassigned external PRs and assign them to the appropriate team members based on language(s) used in the PR.
+
+> 2. PRs are moved to the Review column in ZenHub.
+
+> 3. Assigned team members review the PR for quality, value, and standards. Any problems with the PR are assigned to the author. It's a good idea to @tag the author in the comment.
+
+> 4. Once the PR conforms to our standards and has passed review, it is moved to the Done column. The oncall gives it a once over before merging.
