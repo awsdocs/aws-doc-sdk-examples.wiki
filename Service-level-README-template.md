@@ -21,7 +21,7 @@ Code examples that show you how to accomplish a specific task by calling multipl
 ### Cross-service examples
 Sample applications that work across multiple AWS services.
 * [*Title of code example*](*relative link to code example*)
-## Running the examples
+## Run the examples
 *Minimum instructions required to run examples. This varies from language to language.* **<-- Delete this sentence from template**
 
 ### Prerequisites
