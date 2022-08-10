@@ -1,5 +1,5 @@
 [Example](link to example) **<-- Delete this sentence from template**
-# [*Title of example, in gerund form*]
+# [*Title of example, in imperative form*]
 
 ## Overview
 *High-level description of the real-world use case that this example addresses.*  **<-- Delete this sentence from template**
@@ -13,13 +13,13 @@
 ### Prerequisites
 *List prerequisites.* **<-- Delete this sentence from template**
 
-## Creating the resources 
+## Create the resources 
 *Writer can choose to use the CDK, console, or an SDK for their example. This section should be comprehensive and include every step. If using the console, images are helpful.* **<-- Delete this sentence from template** 
 
-## Building the code
+## Build the code
 *Varies by language, and clearly illustrates the workflow of building the app. Should include descriptions of code not included as code comments in actual examples.* **<-- Delete this sentence from template**
 
-## Deleting the resources
+## Delete the resources
 
 *This section should walk the user step-by-step through deleting the resources using the CDK. Or, if they created the resources manually, provide a reminder to delete them.* **<-- Delete this sentence from template**
 
