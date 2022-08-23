@@ -33,7 +33,7 @@ Sample applications that work across multiple AWS services.
 
 ## Additional resources
 * [*Service developer guide*](*link to developer guide*)
-* [*Service API reference guide*](*link to developer guide*)
-* [*SDK API reference guide*](*link to API reference guide*) 
+* [*Service API reference guide*](*link to service API reference*)
+* [*SDK API reference guide*](*link to this service's section in the SDK API reference guide*) 
 
 Copyright Amazon.com, Inc. or its affiliates. All Rights Reserved. SPDX-License-Identifier: Apache-2.0
