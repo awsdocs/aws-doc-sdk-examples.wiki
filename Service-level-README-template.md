@@ -32,8 +32,8 @@ Sample applications that work across multiple AWS services.
 *Minimum instructions required to run tests.* **<-- Delete this sentence from template**
 
 ## Additional resources
-* [*Service developer guide*](*link to developer guide*)
-* [*Service API reference guide*](*link to service API reference*)
+* [*Service Developer Guide*](*link to developer guide*)
+* [*Service API Reference*](*link to service API reference*)
 * [*SDK API reference guide*](*link to this service's section in the SDK API reference guide*) 
 
 Copyright Amazon.com, Inc. or its affiliates. All Rights Reserved. SPDX-License-Identifier: Apache-2.0
