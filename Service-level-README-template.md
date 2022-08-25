@@ -10,7 +10,7 @@
 * We recommend that you grant your code least privilege. At most, grant only the minimum permissions required to perform the task. For more information, see [Grant least privilege](https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html#grant-least-privilege). 
 * This code is not tested in every AWS Region. For more information, see [AWS Regional Services](https://aws.amazon.com/about-aws/global-infrastructure/regional-product-services).
 ## Code examples
-*Each section contains a list of the relevant types of code examples available for the service.* **<-- Delete this sentence from template**
+*Each section contains a list of the relevant types of code examples available for the service, sorted alphabetically by title.* **<-- Delete this sentence from template**
 
 ### Single actions
 Code excerpts that show you how to call individual service functions.
