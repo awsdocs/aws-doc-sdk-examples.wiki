@@ -94,7 +94,7 @@ The following lint tools are run against code submitted to the repo.
 
 | Language   | Lint tool                   | License used            |
 |------------|-----------------------------|-------------------------|
-| C++        | cpp-lint / clang-format     |                         |
+| C++        | clang-tidy     |                         |
 | C#(.Net)   | dotnet-format / clang-format |                         |
 | Go         | golangci-lint               |                         |
 | Java       | checkstyle                  |                         |
