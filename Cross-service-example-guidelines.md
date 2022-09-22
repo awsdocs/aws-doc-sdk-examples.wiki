@@ -17,9 +17,9 @@ Cross-service examples walk AWS customers through a use case that typically invo
 
 ## Additional information
 
-The purpose of a cross service example is to walk AWS customers through a use case that typically involves creating a sample app that invokes multi AWS Services. You can think of these as a story or a recipe. A cross-service example must be broken down into a series of steps where once the user follows all of the steps, they will have the running app or solution. 
+The purpose of a cross service example is to walk AWS customers through a use case that typically involves creating a sample app that invokes multiple AWS Services. You can think of these as a story or a recipe. A cross-service example must be broken down into a series of steps where once the user follows all of the steps, they will have the running app or solution. 
 
-A cross-service example can be any type of app in a supported AWS SDK language. There is no limit on the app type. We stornglfy favour presenting our examples in a web app. This enables use to leverage a single React front-end, Amazon Cloud Formation script, and README across all langugages.
+A cross-service example can be any type of app in a supported AWS SDK language. There is no limit on the app type. We strongly favour presenting our examples in a web app. This enables use to leverage a single React front-end, Amazon Cloud Formation script, and README across all languages.
 
 As a  cross service author, make sure you cover all steps in as much detail as possible. Never use a phrase like, “create a SQL statement that queries the RDS database” without showing the working code example. _Always show your logic_. There is nothing worse then unclear/vague  instructions in DEV docs.  You are free to place the explanation in the Readme — or if you prefer comments in the actual code Writing code comments (https://github.com/awsdocs/aws-doc-sdk-examples/wiki/writing-code-comments) for guidelines.
 
