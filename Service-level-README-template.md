@@ -22,10 +22,14 @@ Code examples that show you how to accomplish a specific task by calling multipl
 Sample applications that work across multiple AWS services.
 * [*Title of code example*](*relative link to code example*)
 ## Run the examples
-*Minimum instructions required to run examples. This varies from language to language.* **<-- Delete this sentence from template**
 
 ### Prerequisites
 *If there are language-level prerequisites that apply to **all** examples, put them in the language level README [(see template)](https://github.com/awsdocs/aws-doc-sdk-examples/wiki/Language-level-README-template), and link to it as one of the prerequisites for the service level.* **<-- Delete this sentence from template**
+
+### Instructions
+
+*Minimum instructions required to run examples. This varies from language to language.* **<-- Delete this sentence from template**
+
 ## Tests
 ⚠️ Running the tests might result in charges to your AWS account.
 
