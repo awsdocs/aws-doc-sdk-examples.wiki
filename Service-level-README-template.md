@@ -12,6 +12,10 @@
 ## Code examples
 *Each section contains a list of the relevant types of code examples available for the service, sorted alphabetically by title.* **<-- Delete this sentence from template**
 
+### Get started
+
+* [Hello **service**](*relative link to code example*)
+
 ### Single actions
 Code excerpts that show you how to call individual service functions.
 * [*Abbreviated title of code example (to match SOS), using imperative form of verb*](*relative link to code example*)(*API command*)
