@@ -14,7 +14,14 @@ Most of the examples in the repo are automatically included by the AWS SDK Code 
 - [Detect people and objects in a video with Amazon Rekognition using an AWS SDK](https://docs.aws.amazon.com/rekognition/latest/dg/example_cross_RekognitionVideoDetection_section.html)
 
 ## Contributing examples
-See [Contributing guidelines](https://github.com/awsdocs/aws-doc-sdk-examples/blob/main/CONTRIBUTING.md).
+Our team evaluates all new suggestions or contributions for the following:
+- Clarity
+- Relevance
+- Feasibility
+
+Based on the evaluation, we determine the priority of each request and allocate resources accordingly. We prioritize requests that are clear, relevant, and can be completed in a reasonable amount of time. An accompanying high quality PR increases the chance we can address the request.
+
+Please note that some requests, such as bug fixes and security issues, take priority over new code examples. Additionally, we have finite resources and our own priorities that guide the development of code examples. If you have any questions or would like to contribute, please refer to our [contribution guide](https://github.com/awsdocs/aws-doc-sdk-examples/blob/main/CONTRIBUTING.md).
 
 
 
