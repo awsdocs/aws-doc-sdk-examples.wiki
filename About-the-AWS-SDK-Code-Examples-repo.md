@@ -13,7 +13,7 @@ Most of the examples in the repo are automatically included by the AWS SDK Code 
 - [Create an Amazon SNS topic using an AWS SDK](https://docs.aws.amazon.com/sns/latest/dg/example_sns_CreateTopic_section.html)
 - [Detect people and objects in a video with Amazon Rekognition using an AWS SDK](https://docs.aws.amazon.com/rekognition/latest/dg/example_cross_RekognitionVideoDetection_section.html)
 
-## Contributing examples
+## How we prioritize contributions and requests
 Our team evaluates all new suggestions or contributions for the following:
 - Clarity
 - Relevance
