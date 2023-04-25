@@ -12,6 +12,9 @@
 ## Code examples
 *Each section contains a list of the relevant types of code examples available for the service, sorted alphabetically by title.* **<-- Delete this sentence from template**
 
+### Prerequisites
+*If there are language-level prerequisites that apply to **all** examples, put them in the language level README [(see template)](https://github.com/awsdocs/aws-doc-sdk-examples/wiki/Language-level-README-template), and link to it as one of the prerequisites for the service level.* **<-- Delete this sentence from template**
+
 ### Get started
 
 * [Hello **service**](*relative link to code example*)
@@ -26,9 +29,6 @@ Code examples that show you how to accomplish a specific task by calling multipl
 Sample applications that work across multiple AWS services.
 * [*Title of code example*](*relative link to code example*)
 ## Run the examples
-
-### Prerequisites
-*If there are language-level prerequisites that apply to **all** examples, put them in the language level README [(see template)](https://github.com/awsdocs/aws-doc-sdk-examples/wiki/Language-level-README-template), and link to it as one of the prerequisites for the service level.* **<-- Delete this sentence from template**
 
 ### Instructions
 
