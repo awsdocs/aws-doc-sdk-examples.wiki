@@ -5,7 +5,6 @@
 <li><a href="https://github.com/awsdocs/aws-doc-sdk-examples/wiki/Cross-service-example-guidelines"</a>Cross-service example guidelines</li>
 <li><a href="https://github.com/awsdocs/aws-doc-sdk-examples/wiki/Code-comment-guidelines">Code comment guidelines</a></li>
 <li><a href="https://github.com/awsdocs/aws-doc-sdk-examples/wiki/Sample-files-guidelines">Sample files guidelines</a></li>
-<li><a href="https://github.com/awsdocs/aws-doc-sdk-examples/wiki/Life-of-a-pr-%5Binteral-use-only%5D">Life of a PR [internal use only]</a></li>
 <li><a href="https://github.com/awsdocs/aws-doc-sdk-examples/wiki/README-templates">README templates</a></li>
     <ul>
       <li><a href="https://github.com/awsdocs/aws-doc-sdk-examples/wiki/Service-level-README-template">Service level README templates</a></li>
