@@ -34,7 +34,7 @@ We recommend using integration tests that test the relationship between AWS serv
 Integration tests rely on external code and test that any relationships to dependencies are set up correctly. Because of this, integration tests should be written and run with caution, because they might incur costs. This is especially true if an integration test fails and resources are kept running. The running resources might incur charges. Integration tests confirm that your code properly integrates with specific dependencies. It's usually beneficial to test *as few dependencies at a time as possible*. This reduces the scope of each test and reduces the chance that one dependency will give a false negative result because of the failure of a separate process.
 
 **Example 1**
-This [PHP S3 test example](https://github.com/awsdocs/aws-doc-sdk-examples/blob/main/php/example_code/s3/s3_basics/S3BasicsTests.php) runs the scenario as if it were a user. Because the scenario was designed with testing in mind and it runs automatically (as long as credentials are set up correctly), this is the simplest way to create a scenario test.
+This [PHP S3 test example](https://github.com/awsdocs/aws-doc-sdk-examples/blob/main/php/example_code/s3/s3_basics/tests/S3BasicsTests.php) runs the scenario as if it were a user. Because the scenario was designed with testing in mind and it runs automatically (as long as credentials are set up correctly), this is the simplest way to create a scenario test.
 
 
 **Example 2**
@@ -42,7 +42,7 @@ This [Python S3 test example](https://github.com/awsdocs/aws-doc-sdk-examples/bl
 
 
 **Example 3**
-This [Rust S3 test example](https://github.com/awsdocs/aws-doc-sdk-examples/blob/main/rust_dev_preview/s3/tests/test-s3-getting-started.rs) runs against a service library instead of running the scenario example raw. All of the actions run in the scenario are tested independently here. This gives more granularity and insight into where failures occur. Instead of getting an error that a scenario failed to run, specific actions from the service library will fail or succeed. This reduces the cognitive load when investigating failures. This type of integration test is suitable for use on larger segments of code that have well-defined actions.
+This [Rust S3 test example](https://github.com/awsdocs/aws-doc-sdk-examples/blob/main/rust_dev_preview/examples/s3/tests/test-s3-getting-started.rs) runs against a service library instead of running the scenario example raw. All of the actions run in the scenario are tested independently here. This gives more granularity and insight into where failures occur. Instead of getting an error that a scenario failed to run, specific actions from the service library will fail or succeed. This reduces the cognitive load when investigating failures. This type of integration test is suitable for use on larger segments of code that have well-defined actions.
 
 
 ### Cross-service examples
