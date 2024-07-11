@@ -12,4 +12,21 @@
       <li><a href="https://github.com/awsdocs/aws-doc-sdk-examples/wiki/cross-service-level-README-template">Cross-service level README templates</a></li>
       <li><a href="https://github.com/awsdocs/aws-doc-sdk-examples/wiki/single-cross-service-level-README-template">Single cross-service level README templates</a></li>
     </ul>
+<li><a href="https://github.com/awsdocs/aws-doc-sdk-examples/wiki/README-templates">Code example standards</a></li>
+    <ul>
+      <li><a href="https://github.com/awsdocs/aws-doc-sdk-examples/wiki/"></a></li>
+<li><ul>
+      <li><a href="https://github.com/awsdocs/aws-doc-sdk-examples/wiki/"></a></li>
+      <li><a href="https://github.com/awsdocs/aws-doc-sdk-examples/wiki/"></a></li>
+      <li><a href="https://github.com/awsdocs/aws-doc-sdk-examples/wiki/"></a></li>
+      <li><a href="https://github.com/awsdocs/aws-doc-sdk-examples/wiki/"></a></li>
+      <li><a href="https://github.com/awsdocs/aws-doc-sdk-examples/wiki/"></a></li>
+      <li><a href="https://github.com/awsdocs/aws-doc-sdk-examples/wiki/"></a></li>
+      <li><a href="https://github.com/awsdocs/aws-doc-sdk-examples/wiki/"></a></li>
+      <li><a href="https://github.com/awsdocs/aws-doc-sdk-examples/wiki/"></a></li>
+      <li><a href="https://github.com/awsdocs/aws-doc-sdk-examples/wiki/"></a></li>
+      <li><a href="https://github.com/awsdocs/aws-doc-sdk-examples/wiki/"></a></li>
+      <li><a href="https://github.com/awsdocs/aws-doc-sdk-examples/wiki/"></a></li>
+    </ul></li>
+    </ul>
 </ul>
