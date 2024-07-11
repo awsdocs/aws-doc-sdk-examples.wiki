@@ -11,4 +11,22 @@
       <li><a href="https://github.com/awsdocs/aws-doc-sdk-examples/wiki/cross-service-level-README-template">Cross-service level README templates</a></li>
       <li><a href="https://github.com/awsdocs/aws-doc-sdk-examples/wiki/single-cross-service-level-README-template">Single cross-service level README templates</a></li>
     </ul>
+<li><a href="https://github.com/awsdocs/aws-doc-sdk-examples/wiki/README-templates">Code example standards</a></li>
+    <ul>
+      <li><a href="https://github.com/awsdocs/aws-doc-sdk-examples/wiki/general-code-example-standards">General standards</a></li>
+<li><ul>
+      <li><a href="https://github.com/awsdocs/aws-doc-sdk-examples/wiki/.Net-code-example-standards">.Net code example standards</a></li>
+      <li><a href="https://github.com/awsdocs/aws-doc-sdk-examples/wiki/CPP-code-example-standards">C++ code example standards</a></li>
+      <li><a href="https://github.com/awsdocs/aws-doc-sdk-examples/wiki/Go-code-example-standards">Go code example standards</a></li>
+      <li><a href="https://github.com/awsdocs/aws-doc-sdk-examples/wiki/Kotlin-code-example-standards">Kotlin code example standards</a></li>
+      <li><a href="https://github.com/awsdocs/aws-doc-sdk-examples/wiki/Java-code-example-standards">Java code example standards</a></li>
+      <li><a href="https://github.com/awsdocs/aws-doc-sdk-examples/wiki/JavaScript-code-example-standards">JavaScript code example standards</a></li>
+      <li><a href="https://github.com/awsdocs/aws-doc-sdk-examples/wiki/PHP-code-example-standards">PHP code example standards</a></li>
+      <li><a href="https://github.com/awsdocs/aws-doc-sdk-examples/wiki/Python-code-example-standards">Python code example standards</a></li>
+      <li><a href="https://github.com/awsdocs/aws-doc-sdk-examples/wiki/Swift-code-example-standards">Swift code example standards</a></li>
+      <li><a href="https://github.com/awsdocs/aws-doc-sdk-examples/wiki/SAP-ABAP-code-example-standards">SAP-ABAP code example standards</a></li>
+      <li><a href="https://github.com/awsdocs/aws-doc-sdk-examples/wiki/Ruby-code-example-standards">Ruby code example standards</a></li>
+      <li><a href="https://github.com/awsdocs/aws-doc-sdk-examples/wiki/Ruby-code-example-standards">Rust code example standards</a></li>
+    </ul></li>
+    </ul>
 </ul> 
