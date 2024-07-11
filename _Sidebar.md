@@ -18,6 +18,7 @@
 <li><ul>
       <li><a href="https://github.com/awsdocs/aws-doc-sdk-examples/wiki/.Net-code-example-standards">.Net code example standards</a></li>
       <li><a href="https://github.com/awsdocs/aws-doc-sdk-examples/wiki/CPP-code-example-standards">C++ code example standards</a></li>
+      <li><a href="https://github.com/awsdocs/aws-doc-sdk-examples/wiki/cli-bash-code-example-standards">CLI/Bash code example standards</a></li>
       <li><a href="https://github.com/awsdocs/aws-doc-sdk-examples/wiki/Go-code-example-standards">Go code example standards</a></li>
       <li><a href="https://github.com/awsdocs/aws-doc-sdk-examples/wiki/Kotlin-code-example-standards">Kotlin code example standards</a></li>
       <li><a href="https://github.com/awsdocs/aws-doc-sdk-examples/wiki/Java-code-example-standards">Java code example standards</a></li>
