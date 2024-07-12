@@ -207,3 +207,17 @@ metadata:
       - ruby.example_code.glue.GlueWrapper.decl
       - ruby.example_code.glue.GetCrawler
 ```
+
+## Resources
+
+A concise list of essential resources for Ruby standards:
+
+| Resource | Description |
+|----------|-------------|
+| [AWS SDK for Ruby V3](https://docs.aws.amazon.com/sdk-for-ruby/v3/developer-guide/welcome.html) | Comprehensive guide on using AWS SDK for Ruby V3. |
+| [AWS Code Examples for Ruby](https://github.com/awsdocs/aws-doc-sdk-examples/tree/main/ruby) | Collection of code examples demonstrating AWS SDK for Ruby. |
+| [The Ruby Style Guide](https://rubystyle.guide/) | Community-driven Ruby coding style guide. |
+| [Ruby on Rails Guides](https://guides.rubyonrails.org/) | Guides covering a wide range of Ruby on Rails topics. |
+| [Ruby Documentation](https://www.ruby-lang.org/en/documentation/) | Official documentation for the Ruby programming language. |
+| [RubyMonk](https://rubymonk.com/) | Interactive platform offering tutorials and exercises for learning Ruby. |
+| [Exercism Ruby Track](https://exercism.io/tracks/ruby) | Coding exercises in Ruby with mentorship and community feedback. |
