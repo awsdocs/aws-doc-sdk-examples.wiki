@@ -1,7 +1,7 @@
 This document summarizes important points for writing and reviewing code examples written for the AWS Ruby SDK (v3). For more information on tools and standards, refer to the complete list in the TCX Code Examples Standards.
 
 ### 1. General Structure
-1. ** Top-level `/ruby` dir
+1. **Top-level `/ruby` dir**
     1. Should contain a `Gemfile` that lists all dependencies.
 1. **Service Folders**:
     1. Should include a wrapper class, a `spec` folder, and any scenarios in their own files.
