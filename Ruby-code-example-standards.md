@@ -1,5 +1,3 @@
-## Ruby Code Example Standards
-
 This document summarizes important points for writing and reviewing code examples written for the AWS Ruby SDK (v3). For more information on tools and standards, refer to the complete list in the TCX Code Examples Standards.
 
 ### 1. General Structure
