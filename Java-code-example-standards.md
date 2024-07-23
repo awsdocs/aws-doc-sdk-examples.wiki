@@ -3,11 +3,12 @@
 This document summarizes important points for writing and reviewing code examples written for the AWS SDK for Java V2. For more information on tools and standards, see the complete list in [TCX Code Examples Standards](https://quip-amazon.com/KEBiAxE5aLO9).
 
 
-General Structure
+## General Structure
 
     * Service folders with examples should follow the common structure that uses folders for Actions, Scenarios, and Tests, with a top level POM file.
     * For most cases, examples should use an async client. This demonstrates how to perform asynchronous service calls.  Error handing is done within the CompletableFuture block. 
 
+```
 public String createECRRepository(String repoName) {
         if (repoName == null || repoName.isEmpty()) {
             throw new IllegalArgumentException("Repository name cannot be null or empty");
@@ -42,6 +43,7 @@ public String createECRRepository(String repoName) {
             throw new RuntimeException("Unexpected response type");
         }
     }
+```
 
     * Examples should use JDK 17+ and use a Java Text blocks.
 
