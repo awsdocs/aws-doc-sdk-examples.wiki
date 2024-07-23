@@ -142,7 +142,8 @@ Use Maven/POM for dependency management.
  Recommend keeping dependencies up-to-date and following best practices for dependency management. That is, every 3-4 months - update the Java SDK build. 
 
 Metadata for Action examples should contain at minimum the following snippets.
-        * A snippet to show the action itself within context.
-        * If more than one variation of the Action is included, use descriptions in the metadata to explain the differences.
+
+* A snippet to show the action itself within context.
+* If more than one variation of the Action is included, use descriptions in the metadata to explain the differences.
     
 Metadata for scenario examples should contain the Action class and Scenario that contains the main() that contains the ouptu of the program.
