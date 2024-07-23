@@ -1,4 +1,4 @@
-Java Code Examples Standards 
+# Java Code Examples Standards 
 
 This document summarizes important points for writing and reviewing code examples written for the AWS SDK for Java V2. For more information on tools and standards, see the complete list in [TCX Code Examples Standards](https://quip-amazon.com/KEBiAxE5aLO9).
 
