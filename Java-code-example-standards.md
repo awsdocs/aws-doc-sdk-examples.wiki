@@ -5,8 +5,8 @@ This document summarizes important points for writing and reviewing code example
 
 ## General Structure
 
-    * Service folders with examples should follow the common structure that uses folders for Actions, Scenarios, and Tests, with a top level POM file.
-    * For most cases, examples should use an async client. This demonstrates how to perform asynchronous service calls.  Error handing is done within the CompletableFuture block. 
+ Service folders with examples should follow the common structure that uses folders for Actions, Scenarios, and Tests, with a top level POM file.
+ For most scenarios, code examples should use the Java Async client. This demonstrates how to perform asynchronous service calls.  Error handing is done within the CompletableFuture block. 
 
 ```
 public String createECRRepository(String repoName) {
@@ -45,8 +45,9 @@ public String createECRRepository(String repoName) {
     }
 ```
 
-    * Examples should use JDK 17+ and use a Java Text blocks.
+Examples should use JDK 17+ and use a Java Text blocks.
 
+```
 System.out.println("""
             The Amazon Elastic Container Registry (ECR) is a fully-managed Docker container registry 
             service provided by AWS. It allows developers and organizations to securely 
@@ -64,9 +65,11 @@ System.out.println("""
            This scenario walks you through how to perform key operations for this service.  
            Let's get started...
           """);
+```
 
-    * Java methods should provide [JavaDoc](https://www.oracle.com/technical-resources/articles/java/javadoc-tool.html) details that provides a summary, parameters, exceptions, and return type below the snippet tag. 
+Java methods should provide [JavaDoc](https://www.oracle.com/technical-resources/articles/java/javadoc-tool.html) details that provides a summary, parameters, exceptions, and return type below the snippet tag. 
 
+```
 // snippet-start:[ecr.java2.create.repo.main]
 /**
  * Creates an Amazon Elastic Container Registry (Amazon ECR) repository.
@@ -77,9 +80,11 @@ System.out.println("""
  * @throws RuntimeException         if an error occurs while creating the repository
  */
 public String createECRRepository(String repoName) {
+```
 
-    * Java Single Actions /Hello Service examples can use Sync clients and where available, use Paginator method calls. 
+Java Single Actions/Hello Service examples can use Sync clients and where available, use Paginator method calls. 
 
+```
 public static void listImageTags( EcrClient ecrClient, String repoName){
         ListImagesRequest listImagesPaginator = ListImagesRequest.builder()
             .repositoryName(repoName)
@@ -97,22 +102,31 @@ public static void listImageTags( EcrClient ecrClient, String repoName){
             ecrClient.close();
         }
     }
+```
 
-    * When a service is added or updated, update the Java V2 Github repo so it will be included in the build/lint/format and Weathertop tests.
-    * New scenarios should have two classes. One class that uses main() controls the flow of the program. The other class, which is the Action class contains SDK method calls that uses the Async Java client. 
-    * You can create Request objects separately for service method calls. You can also use lambda expressions if you feel that makes sense for the example.
-    * Use parameterized values for any AWS database query operations. (See the Redshift scenario as an example). 
-    * Import statements should not include any unused imports, wildcards, and be ordered alphabetically.
-    * All Java code examples should be lintered using Checkstyle.
-    * Testing.
-        * Java tests must use @TestInstance and @TestMethodOrder JUNT annotations. 
+When a service is added or updated, update the Java V2 Github repo so it will be included in the build/lint/format and Weathertop tests.
 
+New scenarios should have two classes. One class that uses main() controls the flow of the program. The other class, which is the Action class contains SDK method calls that uses the Async Java client.
+ 
+You can create Request objects separately for service method calls. You can also use lambda expressions if you feel that makes sense for the example.
+
+Use parameterized values for any AWS database query operations. (See the Redshift scenario as an example).
+
+Import statements should not include any unused imports, wildcards, and be ordered alphabetically.
+
+All Java code examples should be lintered using Checkstyle.
+
+Java tests must use @TestInstance and @TestMethodOrder JUNT annotations. 
+
+```
 @TestInstance(TestInstance.Lifecycle.PER_METHOD)
 @TestMethodOrder(MethodOrderer.OrderAnnotation.class)
 public class AWSPolly
+```
 
-        * Integration tests should be marked with @Tag("IntegrationTest"). Also, use  @Order(1) for ordering tests.
+Integration tests should be marked with @Tag("IntegrationTest"). Also, use  @Order(1) for ordering tests.
 
+```
     @Test
     @Tag("IntegrationTest")
     @Order(1)
@@ -120,12 +134,14 @@ public class AWSPolly
         assertDoesNotThrow(() ->DescribeVoicesSample.describeVoice(polly));
         System.out.println("describeVoicesSample test passed");
     }
+```
 
-* Dependency Management
-    * Use Maven/POM for dependency management.
-    * Recommend keeping dependencies up-to-date and following best practices for dependency management. That is, every 3-4 months - update the Java SDK build. 
-* Metadata Snippet Contents
-    * Metadata for Action examples should contain at minimum the following snippets.
+Use Maven/POM for dependency management.
+
+ Recommend keeping dependencies up-to-date and following best practices for dependency management. That is, every 3-4 months - update the Java SDK build. 
+
+Metadata for Action examples should contain at minimum the following snippets.
         * A snippet to show the action itself within context.
         * If more than one variation of the Action is included, use descriptions in the metadata to explain the differences.
-    * Metadata for scenario examples should contain the Action class and Scenario that contains the main() that contains the ouptu of the program.
+    
+Metadata for scenario examples should contain the Action class and Scenario that contains the main() that contains the ouptu of the program.
