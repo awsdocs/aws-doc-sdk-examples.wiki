@@ -5,8 +5,9 @@ This document summarizes important points for writing and reviewing code example
 
 ## General Structure
 
- Service folders with examples should follow the common structure that uses folders for Actions, Scenarios, and Tests, with a top level POM file.
- For most scenarios, code examples should use the Java Async client. This demonstrates how to perform asynchronous service calls.  Error handing is done within the CompletableFuture block. 
+Service folders with examples should follow the common structure that uses folders for Actions, Scenarios, and Tests, with a top level POM file.
+
+For most scenarios, code examples should use the Java Async client. This demonstrates how to perform asynchronous service calls. Error handing is done within the CompletableFuture block. 
 
 ```
 public String createECRRepository(String repoName) {
@@ -45,7 +46,7 @@ public String createECRRepository(String repoName) {
     }
 ```
 
-Examples should use JDK 17+ and use a Java Text blocks.
+Examples should use JDK 17+ and use a Java Text blocks for large amount of text. Single sentences can still use System.out.println(). 
 
 ```
 System.out.println("""
