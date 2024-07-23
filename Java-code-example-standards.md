@@ -146,4 +146,4 @@ Metadata for Action examples should contain at minimum the following snippets.
 * A snippet to show the action itself within context.
 * If more than one variation of the Action is included, use descriptions in the metadata to explain the differences.
     
-Metadata for scenario examples should contain the Action class and Scenario that contains the main() that contains the ouptu of the program.
+Metadata for scenario examples should contain the Action class and Scenario that contains the main() that contains the output of the program.
