@@ -1,17 +1,16 @@
 The following standards are recommended for examples added to this repo. Adhering to these standards will help your submissions' approval by the Code Examples team. See [How we prioritize contributions and requests](https://github.com/awsdocs/aws-doc-sdk-examples/wiki/About-the-AWS-SDK-Code-Examples-repo#how-we-prioritize-contributions-and-requests) for more information.
 
-* General standards
-* Language specific standards
-  * .Net code examples standards 
-  * C++ code examples standards
-  * CLI/Bash code examples standards
-  * Kotlin code examples standards 
-  * Go code examples standards 
-  * Java code examples standards 
-  * JavaScript code examples standards 
-  * PHP code examples standards 
-  * Python code examples standards 
-  * SAP ABAP code examples standards 
-  * Swift code examples standards 
-  * Ruby code examples standards 
-  * Rust code examples standards 
+* [General standards](https://github.com/awsdocs/aws-doc-sdk-examples/wiki/general-code-example-standards) (Coming Soon)
+* [.Net code example standards](https://github.com/awsdocs/aws-doc-sdk-examples/wiki/.Net-code-example-standards) (Coming Soon)
+* [C++ code example standards](https://github.com/awsdocs/aws-doc-sdk-examples/wiki/CPP-code-example-standards) (Coming Soon)
+* [CLI/Bash code example standards](https://github.com/awsdocs/aws-doc-sdk-examples/wiki/cli-bash-code-example-standards) (Coming Soon)
+* [Go code example standards](https://github.com/awsdocs/aws-doc-sdk-examples/wiki/Go-code-example-standards) (Coming Soon)
+* [Kotlin code example standards](https://github.com/awsdocs/aws-doc-sdk-examples/wiki/Kotlin-code-example-standards)
+* [Java code example standards](https://github.com/awsdocs/aws-doc-sdk-examples/wiki/Java-code-example-standards)
+* [JavaScript code example standards](https://github.com/awsdocs/aws-doc-sdk-examples/wiki/JavaScript-code-example-standards) (Coming Soon)
+* [PHP code example standards](https://github.com/awsdocs/aws-doc-sdk-examples/wiki/PHP-code-example-standards) (Coming Soon)
+* [Python code example standards](https://github.com/awsdocs/aws-doc-sdk-examples/wiki/Python-code-example-standards)
+* [Swift code example standards](https://github.com/awsdocs/aws-doc-sdk-examples/wiki/Swift-code-example-standards) (Coming Soon)
+* [SAP-ABAP code example standards](https://github.com/awsdocs/aws-doc-sdk-examples/wiki/SAP-ABAP-code-example-standards) (Coming Soon)
+* [Ruby code example standards](https://github.com/awsdocs/aws-doc-sdk-examples/wiki/Ruby-code-example-standards)
+* [Rust code example standards](https://github.com/awsdocs/aws-doc-sdk-examples/wiki/Rust-code-example-standards)
