@@ -8,7 +8,7 @@
       *  [Language level README templates](https://github.com/awsdocs/aws-doc-sdk-examples/wiki/Language-level-README-template)
       *  [Cross-service level README templates](https://github.com/awsdocs/aws-doc-sdk-examples/wiki/cross-service-level-README-template)
       *  [Single cross-service level README templates](https://github.com/awsdocs/aws-doc-sdk-examples/wiki/single-cross-service-level-README-template)
-*  [Code example standards](https://github.com/awsdocs/aws-doc-sdk-examples/wiki/README-templates)
+*  [Code example standards](https://github.com/awsdocs/aws-doc-sdk-examples/wiki/Code-example-standards)
       *  [General standards](https://github.com/awsdocs/aws-doc-sdk-examples/wiki/general-code-example-standards) (Coming Soon)
       *  [.Net code example standards](https://github.com/awsdocs/aws-doc-sdk-examples/wiki/.Net-code-example-standards) (Coming Soon)
       *  [C++ code example standards](https://github.com/awsdocs/aws-doc-sdk-examples/wiki/CPP-code-example-standards) (Coming Soon)
