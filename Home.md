@@ -22,4 +22,4 @@
       *  [Swift code example standards](https://github.com/awsdocs/aws-doc-sdk-examples/wiki/Swift-code-example-standards) (Coming Soon)
       *  [SAP-ABAP code example standards](https://github.com/awsdocs/aws-doc-sdk-examples/wiki/SAP-ABAP-code-example-standards) (Coming Soon)
       *  [Ruby code example standards](https://github.com/awsdocs/aws-doc-sdk-examples/wiki/Ruby-code-example-standards)
-      *  [Rust code example standards](https://github.com/awsdocs/aws-doc-sdk-examples/wiki/Rust-code-example-standards) (Coming Soon)
+      *  [Rust code example standards](https://github.com/awsdocs/aws-doc-sdk-examples/wiki/Rust-code-example-standards)
