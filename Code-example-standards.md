@@ -4,7 +4,7 @@ The following standards are recommended for examples added to this repo. Adherin
 * [.Net code example standards](https://github.com/awsdocs/aws-doc-sdk-examples/wiki/.Net-code-example-standards)
 * [C++ code example standards](https://github.com/awsdocs/aws-doc-sdk-examples/wiki/CPP-code-example-standards) (Coming Soon)
 * [CLI/Bash code example standards](https://github.com/awsdocs/aws-doc-sdk-examples/wiki/cli-bash-code-example-standards) (Coming Soon)
-* [Go code example standards](https://github.com/awsdocs/aws-doc-sdk-examples/wiki/Go-code-example-standards) (Coming Soon)
+* [Go code example standards](https://github.com/awsdocs/aws-doc-sdk-examples/wiki/Go-code-example-standards)
 * [Kotlin code example standards](https://github.com/awsdocs/aws-doc-sdk-examples/wiki/Kotlin-code-example-standards)
 * [Java code example standards](https://github.com/awsdocs/aws-doc-sdk-examples/wiki/Java-code-example-standards)
 * [JavaScript code example standards](https://github.com/awsdocs/aws-doc-sdk-examples/wiki/JavaScript-code-example-standards) (Coming Soon)
