@@ -1,6 +1,6 @@
 This document summarizes important points for writing and reviewing code examples written for the AWS Python (Boto3) SDK.
 
-# General Structure:
+# General Structure
 - Service folders should include a wrapper class, a test folder, and scenarios in their own files.
 - Include a `requirements.txt` file with all dependencies.
 - Scenario files should:
@@ -163,7 +163,7 @@ if __name__ == "__main__":
         logging.exception("Something went wrong with the demo.")
 ```
 
-# Wrapper classes:
+# Wrapper classes
 - Methods should provide additional context and should not use Request/Response classes directly.
 - Include a `from_client` method to initialize the service client.
 - Use a class declaration snippet for Code Library metadata.
@@ -315,7 +315,7 @@ class KeyspaceWrapper:
             raise
 ```
 
-# Language Features:
+# Language Features
 - Comments:
   - Include descriptive comment blocks for all classes and methods.
   - Use `param` tag comments for each parameter and method response.
