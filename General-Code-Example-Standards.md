@@ -91,9 +91,12 @@
 
 ## Resource Creation and Cleanup
 ### Guidelines
+* Scenarios should include one or more “clean up” functions. These should be highly error resistant, logging but not stopping on any resource removal errors. 
+* The clean up function should always run, possibly by storing any error(s) from the main body and reporting them after attempting clean up.
 * Resources created as part of an example should be cleaned up as part of the program. 
-* This can include a y/n question to the user before deleting resources. 
+* Clean up can include a y/n question to the user before deleting resources. 
 * If a scenario does not complete due to errors, it should attempt to run the cleanup operation before exiting.
+
 
 ### Specification Instructions
 * Include a description if anything other than a y/n question is needed.
