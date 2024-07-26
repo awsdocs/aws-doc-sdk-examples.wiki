@@ -22,9 +22,6 @@
 ### Specification Instructions
 * Describe any important comments that should be included in all implementations.
 
-### Examples
-* [Python S3 CreateBucket](https://docs.aws.amazon.com/code-library/latest/ug/s3_example_s3_CreateBucket_section.html)
-
 
 ## Pagination
 ### Guidelines
@@ -36,9 +33,6 @@
 ### Specification Instructions
 * Indicate where pagination is required.
 
-### Examples
-* [.NET EC2 DescribeInstanceTypes](https://docs.aws.amazon.com/code-library/latest/ug/ec2_example_ec2_DescribeInstanceTypes_section.html)
-
 
 ## Waiters
 ### Guidelines
@@ -49,10 +43,6 @@
 ### Specification Instructions
 * Indicate where a waiter is required.
 
-### Examples
-* [Python DynamoDB CreateTable](https://docs.aws.amazon.com/code-library/latest/ug/dynamodb_example_dynamodb_CreateTable_section.html)
-* [.NET DynamoDB CreateTable](https://docs.aws.amazon.com/code-library/latest/ug/dynamodb_example_dynamodb_CreateTable_section.html)
-
 
 ## Error Handling
 ### Guidelines
@@ -61,9 +51,6 @@
 
 ### Specification Instructions
 * Indicate which specific exception should be handled, and what should happen when that exception is caught.
-
-### Examples
-* [Python CreateInstance example](https://docs.aws.amazon.com/code-library/latest/ug/iam_example_iam_CreateInstanceProfile_section.html)
 
 
 ## Resource Strings
@@ -75,9 +62,6 @@
 ### Specification Instructions
 * Specify how program arguments should be loaded.
 
-### Examples
-* [Java RDS GenerateRDSAuthToken](https://docs.aws.amazon.com/code-library/latest/ug/rds_example_rds_GenerateRDSAuthToken_section.html)
-
 
 ## Security (Username/Passwords)
 ### Guidelines
@@ -87,8 +71,6 @@
 ### Specification Instructions
 * Describe any special handling for security items.
 
-### Examples
-* [Go Cognito Confirm Users Workflow](https://docs.aws.amazon.com/code-library/latest/ug/cognito-identity-provider_example_cross_CognitoAutoConfirmUser_section.html)
 
 ## Test Coverage
 ### Guidelines
@@ -106,9 +88,6 @@
 ### Specification Instructions
 * Include descriptions for configurations if they are language-agnostic.
 
-### Examples
-* [.NET DynamoDB Item Tracker config instructions](https://github.com/awsdocs/aws-doc-sdk-examples/tree/main/dotnetv3/cross-service/DynamoDbItemTracker#configure-the-application)
-
 
 ## Resource Creation and Cleanup
 ### Guidelines
@@ -118,9 +97,6 @@
 
 ### Specification Instructions
 * Include a description if anything other than a y/n question is needed.
-
-### Examples
-* [Rust SESv2 Workflow Cleanup](https://docs.aws.amazon.com/code-library/latest/ug/sesv2_example_sesv2_NewsletterWorkflow_section.html)
 
 
 ## Digital Assets and Sample Files
@@ -143,13 +119,10 @@
 ### Specification Instructions
 * The first implementation for an example (Basic or Workflow) must also include the Hello Service as part of the specification.
 
-### Examples
-* [Hello SNS (in Go)](https://github.com/awsdocs/aws-doc-sdk-examples/blob/main/gov2/sns/hello/hello.go)
-
 
 ## SDK Details
 
-| Language | Package | Version | Formatter | Linter | Checker | Unit | Language Guide |
+| Language | Package | Version | Formatter | Linter | Checker | Unit | Base Language Guide |
 | -------- | ------- | --------| --------- | ------ | ------- | ---- | -------------- |
 |CLI | | | |shellcheck | | |[Shellcheck linter](https://github.com/koalaman/shellcheck)| |
 |C++ |git |main | | | | |[C++ Coding Standards Guide](https://github.com/aws/aws-sdk-cpp/blob/main/docs/CODING_STANDARDS.md) |
