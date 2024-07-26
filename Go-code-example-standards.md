@@ -3,7 +3,7 @@
 
 This document summarizes organization and quality standards for writing and reviewing code examples written for the 
 AWS SDK for Go V2. (Note that SDK for Go V1 is nearing end of support and is not accepting new code examples.) 
-For more information on tools and standards, see the complete list in [General Code Examples Standards](../General-Code-Example-Standards).
+For more information on tools and standards, see the complete list in [General Code Examples Standards](../wiki/General-Code-Example-Standards).
 
 ## General structure
 
