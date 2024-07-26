@@ -1,4 +1,4 @@
-## General Program Flow and Readability
+## Program Flow and Readability
 ### Guidelines
 * Code examples should prioritize educational value and readability:
 * Examples should not include code that only duplicates an API reference without additional information or context.
@@ -149,21 +149,20 @@
 
 ## SDK Details
 
-| Language | Package | Version | Formatter | Linter | Checker | Unit | Integration | Language Guide | Language Guide Notes |
-| -------- | ------- | --------| --------- | ------ | ------- | ---- | ----------- | -------------- | -------------------- |
-|CLI | | | |shellcheck | | |Weathertop|[Shellcheck linter](https://github.com/koalaman/shellcheck)| |
-|C++ |git |main | | | | |Weathertop |[C++ Coding Standards Guide](https://github.com/aws/aws-sdk-cpp/blob/main/docs/CODING_STANDARDS.md). |SDK coding standards for C++. |
-|.NET |nuget |SDK V3 (.NET 6 or later) |dotnet format |dotnet format |dotnet build |XUnit |Weathertop |[C# (.NET) Code Conventions](https://github.com/dotnet/runtime/blob/main/docs/coding-guidelines/coding-style.md). |Recommended C# coding conventions for .NET, referenced by the .NET SDK team and used for formatting checks by dotnet format. Based on the [same .editorconfig](https://github.com/dotnet/runtime/blob/main/.editorconfig) for dotnet format. |
-|Go |Go Mod |go-v2 v1.15.3 |gofmt |`golangci-lint` |go build |testing (builtin) |Weathertop |[Amazon GO Wiki](https://w.amazon.com/bin/view/GoLang): |Amazon’s GO resources and structure guidelines. |
-|Java |Maven |2 | |checkstyle |checkstyle |JUnit |Weathertop |[Oracle Java Code Conventions](https://www.oracle.com/java/technologies/javase/codeconventions-contents.html). |Reflects the Java language coding standards presented in the \*\* _Java Language Specification_, from Sun Microsystems, Inc. |
-|JavaScript |NPM |^3.210.0 |prettier |eslint |typescript |vitest |Weathertop |[AirBnB base guide](http:// https://github.com/airbnb/javascript) ||
-|Kotlin |gradle |0.30.1-beta |ktfmt |ktlint |kotlin | |Weathertop |[Kotlin Coding Conventions.](https://kotlinlang.org/docs/coding-conventions.html) |Coding and style conventions by the Kotlin team. |
-|PHP |composer |3.283.2 |phpcs (PSR-12) |phpcs |php |phpunit |Weathertop |[PSR-12 Basic Coding Standard for PHP](https://www.php-fig.org/psr/psr-12/) |Extended coding style guidelines for PHP. |
-|Python |Pip |boto3 >=1.26.79 |Black |pylint |mypy |pytest |Weathertop |[PEP 8 - Style Guide for Python Code](https://peps.python.org/pep-0008/). |Coding conventions for the Python code comprising the standard library in the main Python distribution, used as reference only. |
-|Ruby |gem | | | | | |Weathertop |[Ruby Style Guide.](https://github.com/rubocop/ruby-style-guide) |Recommended best practices for the Ruby language. |
-|Rust |Cargo |next |cargo fmt |cargo clippy |cargo check |cargo test |Weathertop |[Rust Style Guide.](https://doc.rust-lang.org/nightly/style-guide/) |Defines the default Rust style and formatter recommendations, by the Rust team. |
-|Swift | |0.28.0 | | | | |Weathertop |[Swift Style Guide](https://google.github.io/swift/). |Google’s style guide for Swift, based upon Apple’s Swift standard library style. |
-
+| Language | Package | Version | Formatter | Linter | Checker | Unit | Language Guide |
+| -------- | ------- | --------| --------- | ------ | ------- | ---- | -------------- |
+|CLI | | | |shellcheck | | |[Shellcheck linter](https://github.com/koalaman/shellcheck)| |
+|C++ |git |main | | | | |[C++ Coding Standards Guide](https://github.com/aws/aws-sdk-cpp/blob/main/docs/CODING_STANDARDS.md). |
+|.NET |nuget |SDK V3 (.NET 6 or later) |
+|Go |Go Mod |go-v2 v1.15.3 |gofmt |`golangci-lint` |go build |testing (builtin) |[Amazon GO Wiki](https://w.amazon.com/bin/view/GoLang): |
+|Java |Maven |2 | |checkstyle |checkstyle |JUnit |[Oracle Java Code Conventions](https://www.oracle.com/java/technologies/javase/codeconventions-contents.html). |
+|JavaScript |NPM |^3.210.0 |prettier |eslint |typescript |vitest |[AirBnB base guide](http:// https://github.com/airbnb/javascript) |
+|Kotlin |gradle |0.30.1-beta |ktfmt |ktlint |kotlin | |[Kotlin Coding Conventions.](https://kotlinlang.org/docs/coding-conventions.html) |
+|PHP |composer |3.283.2 |phpcs (PSR-12) |phpcs |php |phpunit |[PSR-12 Basic Coding Standard for PHP](https://www.php-fig.org/psr/psr-12/) |
+|Python |Pip |boto3>= 1.26.79 |Black |pylint |mypy |pytest |[PEP 8 - Style Guide for Python Code](https://peps.python.org/pep-0008/). |
+|Ruby |gem | | | | | |[Ruby Style Guide.](https://github.com/rubocop/ruby-style-guide) |
+|Rust |Cargo |next |cargo fmt |cargo clippy |cargo check |cargo test |[Rust Style Guide.](https://doc.rust-lang.org/nightly/style-guide/) |
+|Swift | |0.28.0 | | | | |[Swift Style Guide](https://google.github.io/swift/). |
 
 
 
