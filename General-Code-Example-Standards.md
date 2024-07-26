@@ -152,17 +152,17 @@
 | Language | Package | Version | Formatter | Linter | Checker | Unit | Language Guide |
 | -------- | ------- | --------| --------- | ------ | ------- | ---- | -------------- |
 |CLI | | | |shellcheck | | |[Shellcheck linter](https://github.com/koalaman/shellcheck)| |
-|C++ |git |main | | | | |[C++ Coding Standards Guide](https://github.com/aws/aws-sdk-cpp/blob/main/docs/CODING_STANDARDS.md). |
-|.NET |nuget |SDK V3 (.NET 6 or later) |
-|Go |Go Mod |go-v2 v1.15.3 |gofmt |`golangci-lint` |go build |testing (builtin) |[Amazon GO Wiki](https://w.amazon.com/bin/view/GoLang): |
-|Java |Maven |2 | |checkstyle |checkstyle |JUnit |[Oracle Java Code Conventions](https://www.oracle.com/java/technologies/javase/codeconventions-contents.html). |
-|JavaScript |NPM |^3.210.0 |prettier |eslint |typescript |vitest |[AirBnB base guide](http:// https://github.com/airbnb/javascript) |
-|Kotlin |gradle |0.30.1-beta |ktfmt |ktlint |kotlin | |[Kotlin Coding Conventions.](https://kotlinlang.org/docs/coding-conventions.html) |
+|C++ |git |main | | | | |[C++ Coding Standards Guide](https://github.com/aws/aws-sdk-cpp/blob/main/docs/CODING_STANDARDS.md) |
+|.NET |nuget |SDK V3 (.NET 6 or later) |dotnet format | dotnet format | dotnet build | XUnit | [C# (.NET) Code Conventions](https://github.com/dotnet/runtime/blob/main/docs/coding-guidelines/coding-style.md)|
+|Go |Go Mod |go-v2 v1.15.3 |gofmt |`golangci-lint` |go build |testing (builtin) |[Amazon GO Wiki](https://w.amazon.com/bin/view/GoLang) |
+|Java |Maven |2 | |checkstyle |checkstyle |JUnit |[Oracle Java Code Conventions](https://www.oracle.com/java/technologies/javase/codeconventions-contents.html) |
+|JavaScript |NPM |^3.210.0 |prettier |eslint |typescript |vitest |[AirBnB base guide](https://github.com/airbnb/javascript) |
+|Kotlin |gradle |0.30.1-beta |ktfmt |ktlint |kotlin | |[Kotlin Coding Conventions](https://kotlinlang.org/docs/coding-conventions.html) |
 |PHP |composer |3.283.2 |phpcs (PSR-12) |phpcs |php |phpunit |[PSR-12 Basic Coding Standard for PHP](https://www.php-fig.org/psr/psr-12/) |
-|Python |Pip |boto3>= 1.26.79 |Black |pylint |mypy |pytest |[PEP 8 - Style Guide for Python Code](https://peps.python.org/pep-0008/). |
+|Python |Pip |boto3>= 1.26.79 |Black |pylint |mypy |pytest |[PEP 8 - Style Guide for Python Code](https://peps.python.org/pep-0008/) |
 |Ruby |gem | | | | | |[Ruby Style Guide.](https://github.com/rubocop/ruby-style-guide) |
-|Rust |Cargo |next |cargo fmt |cargo clippy |cargo check |cargo test |[Rust Style Guide.](https://doc.rust-lang.org/nightly/style-guide/) |
-|Swift | |0.28.0 | | | | |[Swift Style Guide](https://google.github.io/swift/). |
+|Rust |Cargo |next |cargo fmt |cargo clippy |cargo check |cargo test |[Rust Style Guide](https://doc.rust-lang.org/nightly/style-guide/) |
+|Swift | |0.28.0 | | | | |[Swift Style Guide](https://google.github.io/swift/) |
 
 
 
