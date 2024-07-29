@@ -65,29 +65,6 @@ export const helloS3 = async () => {
 };
 ```
 
-### Focus on education over engineering
-
-While it's tempting to abstract things like client instantiation, it's more educational to show such things in close proximity. Over abstraction makes it harder for a customer to understand what's happening.
-
-```javascript
-const createFunction = async (funcName, roleArn) => {
-  const client = new LambdaClient({});
-  const code = await readFile(`${dirname}../functions/${funcName}.zip`);
-
-  const command = new CreateFunctionCommand({
-    Code: { ZipFile: code },
-    FunctionName: funcName,
-    Role: roleArn,
-    Architectures: [Architecture.arm64],
-    Handler: "index.handler", // Required when sending a .zip file
-    PackageType: PackageType.Zip, // Required when sending a .zip file
-    Runtime: Runtime.nodejs16x, // Required when sending a .zip file
-  });
-
-  return client.send(command);
-};
-```
-
 ### Use the provided Scenario framework when necessary
 
 Some examples are more complicated than just singular client calls. In cases like these, there should be a balance between education and engineering. `javascriptv3/example_code/libs/scenario` is a module that provides a framework for setting up more complex examples. Use this framework when an example is more than a few steps.
