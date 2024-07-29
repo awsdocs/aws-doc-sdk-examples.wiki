@@ -15,20 +15,21 @@ The [code example team standards](https://github.com/awsdocs/aws-doc-sdk-example
 - `cross-services` is a special directory for examples that use multiple services.
 - A service directory typically has the following structure:
   - ```
-    actions/
-      {action-name}.js
-    scenarios/
-      web/
-        {web-scenario-name}/
-      {scenario-name}.js
-      {scenario_folder}/
-        {scenario-file}.js
-    tests/
-      {integ-test-name}.integration.test.js
-      {unit-test-name}.unit.test.js
-    package.json
-    README.md
-    vite.config.js
+    {service}/
+      actions/
+        {action-name}.js
+      scenarios/
+        web/
+          {web-scenario-name}/
+        {scenario-name}.js
+        {scenario_folder}/
+          {scenario-file}.js
+      tests/
+        {integ-test-name}.integration.test.js
+        {unit-test-name}.unit.test.js
+      package.json
+      README.md
+      vite.config.js
     ```
 ### Install git-hooks
 
