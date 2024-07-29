@@ -25,6 +25,9 @@
     README.md
     vite.config.js
     ```
+### Install git-hooks
+
+The `javascriptv3` directory includes a pre-commit hook that will format and run tests. Configure this by following the instructions in the git-hooks [README](https://github.com/awsdocs/aws-doc-sdk-examples/tree/main/.git-hooks)
 
 ### Make a file runnable
 
