@@ -1,5 +1,10 @@
 # JavaScript Standards
 
+### Follow the team standards
+
+The [code example team standards](https://github.com/awsdocs/aws-doc-sdk-examples/wiki/General-Code-Example-Standards
+) covers the guidelines that are common to all projects.
+
 ### Directory structure
 
 - `javascriptv3` is considered the project root.
@@ -88,20 +93,3 @@ const createFunction = async (funcName, roleArn) => {
 Some examples are more complicated than just singular client calls. In cases like these, there should be a balance between education and engineering. `javascriptv3/example_code/libs/scenario` is a module that provides a framework for setting up more complex examples. Use this framework when an example is more than a few steps.
 
 For guidance on using the scenario framework, see `javascriptv3/example_code/libs/scenario/scenario-example.js`.
-
-### Prefer snippet files when possible
-
-If an example is contained within one file, use `snippet_files` in the metadata instead of `snippet_tags`.
-
-### Create with integration tests in mind
-
-Unit tests are nice. Integration tests are required. The goal of the integration testing is to ensure our examples are fresh and haven't suffered breaking changes from the services.
-
-Adhere to the following principles when creating integration tests:
-
-- Ensure proper setup an tear down. Any resources created for the test should be deleted by the test.
-- At minimum, ensure example code does not error.
-
-### Leave things cleaner than you found them
-
-If you modify an example, refactor it to match these standards.
