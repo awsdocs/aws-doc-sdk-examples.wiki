@@ -21,7 +21,6 @@
     tests/
       {integ-test-name}.integration.test.js
       {unit-test-name}.unit.test.js
-    client.js
     package.json
     README.md
     vite.config.js
