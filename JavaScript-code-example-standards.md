@@ -13,7 +13,7 @@ The [code example team standards](https://github.com/awsdocs/aws-doc-sdk-example
 - Directory names should be lowercase with underscores.
 - File names should be lowercase with dashes.
 - `cross-services` is a special directory for examples that use multiple services.
-- A service directory typically has the following structure:
+- Example directory structure:
   - ```
     {service}/
       actions/
