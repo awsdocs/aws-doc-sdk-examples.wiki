@@ -7,7 +7,7 @@
 * Examples must not include unreacheable code, code that does not compile or run, or code that is commented out.
 * Prefer to create files as part of the examples to limit including multiple "[example].txt" files throughout the repository.
 * When constructing SQL queries, use parameterized values instead of directly concatenating commands with user input.
-* Console setup should not be required in order for the example to run. Any setup should happen as part of a CFN or CDK template or script, or in the program itself. The only exception is for "feature access", such as enabling access to a Bedrock model.
+* AWS Console setup should not be required in order for the example to run. Any setup should happen as part of a CFN or CDK template or script, or in the program itself. The only exception is for "feature access", such as enabling access to a Bedrock model.
 * Provide customers with appropriate context in published documentation through metadata and snippet organization.
 
 ### Specification Instructions
