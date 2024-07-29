@@ -86,6 +86,10 @@ Some examples are more complicated than just singular client calls. In cases lik
 
 For guidance on using the scenario framework, see `javascriptv3/example_code/libs/scenario/scenario-example.js`.
 
+### Prefer snippet files when possible
+
+If an example is contained within one file, use `snippet_files` in the metadata instead of `snippet_tags`.
+
 ### Create with integration tests in mind
 
 Unit tests are nice. Integration tests are required. The goal of the integration testing is to ensure our examples are fresh and haven't suffered breaking changes from the services.
