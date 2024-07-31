@@ -7,25 +7,31 @@ This document summarizes important points for writing and reviewing code example
 
 Service folders with examples should follow the common structure that uses folders for Actions, Scenarios, and Tests, with a top level POM file.
 
-For most scenarios, code examples should use the Java Async client. This demonstrates how to perform asynchronous service calls. Error handing is done within the CompletableFuture whenComplete() block and thrown back to the calling code. 
+For all scenarios, code examples should use the Java Async client. This demonstrates how to perform asynchronous service calls. Error handing is done within the CompletableFuture whenComplete() block and thrown back to the calling code. The method returns a CompletableFuture object where the calling code gets the value. 
 
 ```
- public String getRepoPolicy(String repoName) {
-        if (repoName == null || repoName.isEmpty()) {
-            throw new IllegalArgumentException("Repository name cannot be null or empty");
-        }
-
-        GetRepositoryPolicyRequest getRepositoryPolicyRequest = GetRepositoryPolicyRequest.builder()
-            .repositoryName(repoName)
+ public CompletableFuture<CreateComputeEnvironmentResponse> createComputeEnvironmentAsync(
+        String computeEnvironmentName, String batchIAMRole, String subnet, String secGroup) {
+        CreateComputeEnvironmentRequest environmentRequest = CreateComputeEnvironmentRequest.builder()
+            .computeEnvironmentName(computeEnvironmentName)
+            .type(CEType.MANAGED)
+            .state(CEState.ENABLED)
+            .computeResources(ComputeResource.builder()
+                .type(CRType.FARGATE)
+                .maxvCpus(256)
+                .subnets(Collections.singletonList(subnet))
+                .securityGroupIds(Collections.singletonList(secGroup))
+                .build())
+            .serviceRole(batchIAMRole)
             .build();
 
-        CompletableFuture<GetRepositoryPolicyResponse> response = getAsyncClient().getRepositoryPolicy(getRepositoryPolicyRequest);
+        CompletableFuture<CreateComputeEnvironmentResponse> response = getAsyncClient().createComputeEnvironment(environmentRequest);
         response.whenComplete((resp, ex) -> {
             if (resp != null) {
-                System.out.println("Repository policy retrieved successfully.");
+                System.out.println("Compute environment created successfully.");
             } else {
-                if (ex.getCause() instanceof EcrException) {
-                    throw (EcrException) ex.getCause();
+                if (ex.getCause() instanceof BatchException) {
+                    throw (BatchException) ex.getCause();
                 } else {
                     String errorMessage = "Unexpected error occurred: " + ex.getMessage();
                     throw new RuntimeException(errorMessage, ex);
@@ -33,10 +39,27 @@ For most scenarios, code examples should use the Java Async client. This demonst
             }
         });
 
-        GetRepositoryPolicyResponse result = response.join();
-        return result != null ? result.policyText() : null;
+        return response;
     }
 ```
+
+Here is the calling code that gets the return value (computeEnvironmentArn) and handles any exceptions. 
+```
+ try {
+        CompletableFuture<CreateComputeEnvironmentResponse> future = batchActions.createComputeEnvironmentAsync(computeEnvironmentName, batchIAMRole, subnet, secGroup);
+        CreateComputeEnvironmentResponse response = future.join();
+        System.out.println("Compute Environment ARN: " + response.computeEnvironmentArn());
+     
+   } catch (BatchException e) {
+       System.err.println("A Batch exception occurred: " + e.getMessage());
+       return;
+  } catch (RuntimeException e) {
+       System.err.println("An error occurred while creating the compute environment: " + e.getMessage());
+       return;
+  }
+```
+
+Note this is a common pattern. That is returning a CompletableFuture instance, getting the return value, and handling exceptions in the calling code.
 
 Examples should use JDK 17+ and use a Java Text blocks for large amount of text. Single sentences can still use System.out.println(). 
 
