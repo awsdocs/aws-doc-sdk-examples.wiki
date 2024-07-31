@@ -7,42 +7,34 @@ This document summarizes important points for writing and reviewing code example
 
 Service folders with examples should follow the common structure that uses folders for Actions, Scenarios, and Tests, with a top level POM file.
 
-For most scenarios, code examples should use the Java Async client. This demonstrates how to perform asynchronous service calls. Error handing is done within the CompletableFuture block. 
+For most scenarios, code examples should use the Java Async client. This demonstrates how to perform asynchronous service calls. Error handing is done within the CompletableFuture block and thrown back to the calling code. 
 
 ```
-public String createECRRepository(String repoName) {
+ public String getRepoPolicy(String repoName) {
         if (repoName == null || repoName.isEmpty()) {
             throw new IllegalArgumentException("Repository name cannot be null or empty");
         }
 
-        CreateRepositoryRequest request = CreateRepositoryRequest.builder()
+        GetRepositoryPolicyRequest getRepositoryPolicyRequest = GetRepositoryPolicyRequest.builder()
             .repositoryName(repoName)
             .build();
 
-        // Execute the request asynchronously.
-        CompletableFuture<CreateRepositoryResponse> response = getAsyncClient().createRepository(request);
-
-        // Use whenComplete to handle the response.
-        response.whenComplete((createRepositoryResponse, ex) -> {
-            if (createRepositoryResponse != null) {
-                System.out.println("Repository created successfully. ARN: " + createRepositoryResponse.repository().repositoryArn());
+        CompletableFuture<GetRepositoryPolicyResponse> response = getAsyncClient().getRepositoryPolicy(getRepositoryPolicyRequest);
+        response.whenComplete((resp, ex) -> {
+            if (resp != null) {
+                System.out.println("Repository policy retrieved successfully.");
             } else {
                 if (ex.getCause() instanceof EcrException) {
-                    EcrException e = (EcrException) ex.getCause();
-                    System.err.println("Error creating ECR repository: " + e.awsErrorDetails().errorMessage());
+                    throw (EcrException) ex.getCause();
                 } else {
-                    System.err.println("Unexpected error occurred: " + ex.getMessage());
+                    String errorMessage = "Unexpected error occurred: " + ex.getMessage();
+                    throw new RuntimeException(errorMessage, ex);
                 }
             }
         });
 
-        // Wait for the CompletableFuture to complete and return the result.
-        CreateRepositoryResponse result = response.join();
-        if (result != null) {
-            return result.repository().repositoryArn();
-        } else {
-            throw new RuntimeException("Unexpected response type");
-        }
+        GetRepositoryPolicyResponse result = response.join();
+        return result != null ? result.policyText() : null;
     }
 ```
 
