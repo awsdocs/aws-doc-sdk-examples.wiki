@@ -98,25 +98,29 @@ Java methods should provide [JavaDoc](https://www.oracle.com/technical-resources
 public String createECRRepository(String repoName) {
 ```
 
-Java Single Actions/Hello Service examples can use Sync clients and where available, use Paginator method calls. 
+Java Single Actions/Hello Service examples still use the Async clients and where available, use Paginator method calls. 
 
 ```
-public static void listImageTags( EcrClient ecrClient, String repoName){
-        ListImagesRequest listImagesPaginator = ListImagesRequest.builder()
-            .repositoryName(repoName)
+ public static CompletableFuture<Void> listJobs(String jobQueue) {
+        if (jobQueue == null || jobQueue.isEmpty()) {
+            throw new IllegalArgumentException("Job queue cannot be null or empty");
+        }
+
+        ListJobsRequest listJobsRequest = ListJobsRequest.builder()
+            .jobQueue(jobQueue)
+            .jobStatus("RUNNING")  // Filter jobs by status
             .build();
 
-       try {
-           ListImagesIterable imagesIterable = ecrClient.listImagesPaginator(listImagesPaginator);
-           imagesIterable.stream()
-               .flatMap(r -> r.imageIds().stream())
-               .forEach(image -> System.out.println("The docker image tag is: " +image.imageTag()));
+        CompletableFuture<Void> future = new CompletableFuture<>();
+        ListJobsPublisher listJobsPaginator = getAsyncClient().listJobsPaginator(listJobsRequest);
+        listJobsPaginator.subscribe(response -> {
+            response.jobSummaryList().forEach(job ->
+                System.out.printf("Job ID: %s, Job Name: %s, Job Status: %s%n",
+                    job.jobId(), job.jobName(), job.status())
+            );
+        });
 
-       } catch (EcrException e) {
-            System.err.println(e.awsErrorDetails().errorMessage());
-        } finally {
-            ecrClient.close();
-        }
+        return future;
     }
 ```
 
