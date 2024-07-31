@@ -7,7 +7,7 @@ This document summarizes important points for writing and reviewing code example
 
 Service folders with examples should follow the common structure that uses folders for Actions, Scenarios, and Tests, with a top level POM file.
 
-For all scenarios, code examples should use the Java Async client. This demonstrates how to perform asynchronous service calls. Error handing is done within the CompletableFuture whenComplete() block and thrown back to the calling code. The method returns a CompletableFuture object where the calling code gets the value. 
+All Java code examples should use the Java Async client. This demonstrates how to perform asynchronous service calls. Error handing is done within the CompletableFuture whenComplete() block and thrown back to the calling code. The method can return a CompletableFuture object where the calling code gets the value. 
 
 ```
  public CompletableFuture<CreateComputeEnvironmentResponse> createComputeEnvironmentAsync(
