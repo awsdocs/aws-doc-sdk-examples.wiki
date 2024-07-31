@@ -98,30 +98,29 @@ Java methods should provide [JavaDoc](https://www.oracle.com/technical-resources
 public String createECRRepository(String repoName) {
 ```
 
-Java Single Actions/Hello Service examples still use the Async clients and where available, use Paginator method calls. 
+Java Single Actions/Hello Service examples use the Async clients and where available, use Paginator method calls. 
 
 ```
- public static CompletableFuture<Void> listJobs(String jobQueue) {
+ public static List<JobSummary> listJobs(String jobQueue) {
         if (jobQueue == null || jobQueue.isEmpty()) {
             throw new IllegalArgumentException("Job queue cannot be null or empty");
         }
 
         ListJobsRequest listJobsRequest = ListJobsRequest.builder()
             .jobQueue(jobQueue)
-            .jobStatus("RUNNING")  // Filter jobs by status
+            .jobStatus(JobStatus.SUCCEEDED)  // Filter jobs by status
             .build();
 
-        CompletableFuture<Void> future = new CompletableFuture<>();
+        List<JobSummary> jobSummaries = new ArrayList<>();
         ListJobsPublisher listJobsPaginator = getAsyncClient().listJobsPaginator(listJobsRequest);
-        listJobsPaginator.subscribe(response -> {
-            response.jobSummaryList().forEach(job ->
-                System.out.printf("Job ID: %s, Job Name: %s, Job Status: %s%n",
-                    job.jobId(), job.jobName(), job.status())
-            );
+        CompletableFuture<Void> future = listJobsPaginator.subscribe(response -> {
+            jobSummaries.addAll(response.jobSummaryList());
         });
 
-        return future;
+        future.join();
+        return jobSummaries;
     }
+
 ```
 
 When a service is added or updated, update the Java V2 Github repo so it will be included in the build/lint/format and Weathertop tests.
