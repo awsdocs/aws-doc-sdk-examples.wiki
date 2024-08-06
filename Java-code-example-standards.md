@@ -7,7 +7,9 @@ This document summarizes important points for writing and reviewing code example
 
 Service folders with examples should follow the common structure that uses folders for Actions, Scenarios, and Tests, with a top level POM file.
 
-All Java code examples should use the Java Async client. This demonstrates how to perform asynchronous service calls. Error handing is done within the CompletableFuture whenComplete() block and thrown back to the calling code. The method can return a CompletableFuture object where the calling code gets the value. 
+For all scenarios, code examples should use the Java Async client. The following code demonstrates how to 
+perform asynchronous service calls. The method returns a `CompletableFuture` 
+object to the calling code where it gets the value or handles the error. Errors are detected within the `CompletableFuture#whenComplete()` method and thrown as a `RuntimeException`.
 
 ```
  public CompletableFuture<CreateComputeEnvironmentResponse> createComputeEnvironmentAsync(
@@ -30,12 +32,7 @@ All Java code examples should use the Java Async client. This demonstrates how t
             if (resp != null) {
                 System.out.println("Compute environment created successfully.");
             } else {
-                if (ex.getCause() instanceof BatchException) {
-                    throw (BatchException) ex.getCause();
-                } else {
-                    String errorMessage = "Unexpected error occurred: " + ex.getMessage();
-                    throw new RuntimeException(errorMessage, ex);
-                }
+                throw (RuntimeException) t;
             }
         });
 
@@ -47,19 +44,16 @@ Here is the calling code that gets the return value (computeEnvironmentArn) and 
 ```
  try {
         CompletableFuture<CreateComputeEnvironmentResponse> future = batchActions.createComputeEnvironmentAsync(computeEnvironmentName, batchIAMRole, subnet, secGroup);
-        CreateComputeEnvironmentResponse response = future.join();
-        System.out.println("Compute Environment ARN: " + response.computeEnvironmentArn());
+        CreateComputeEnvironmentResponse response = future.join(); // Get the value.
+        logger.info("Compute Environment ARN: {}", response.computeEnvironmentArn());
      
-   } catch (BatchException e) {
-       System.err.println("A Batch exception occurred: " + e.getMessage());
-       return;
-  } catch (RuntimeException e) {
-       System.err.println("An error occurred while creating the compute environment: " + e.getMessage());
-       return;
-  }
+   } catch (RuntimeException rte) {
+        logger.error("A Batch exception occurred: {}", rte.getCause() != null ? rte.getCause().getMessage() : rte.getMessage());
+        return;
+   }
 ```
 
-Note this is a common pattern. That is returning a CompletableFuture instance, getting the return value, and handling exceptions in the calling code.
+Note this is a common pattern. That is returning a `CompletableFuture` instance, getting the return value, and handling exceptions in the calling code.
 
 Examples should use JDK 17+ and use a Java Text blocks for large amount of text. Single sentences can still use System.out.println(). 
 
