@@ -3,7 +3,7 @@
 
 ### Guidelines
 * Code examples should prioritize educational value and readability:
-* Examples should not include code that only duplicates an API reference without additional information or context.
+* Examples should not include code that only duplicates an API reference without additional information or context. Examples should do _something_ with response objects that contain information specific to the call.
 * Function and variable names must be clear and free of typos, with consistent capitalization and naming patterns.
 * Complex logic should include descriptive comments.
 * Examples must not include unreacheable code, code that does not compile or run, or code that is commented out.
