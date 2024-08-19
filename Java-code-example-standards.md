@@ -55,6 +55,71 @@ Here is the calling code that gets the return value (computeEnvironmentArn) and 
 
 Note this is a common pattern. That is returning a `CompletableFuture` instance, getting the return value, and handling exceptions in the calling code.
 
+WHere API support Waiters, use them. 
+
+```
+public CompletableFuture<String> createSecurityGroupAsync(String groupName, String groupDesc, String vpcId, String myIpAddress) {
+        CreateSecurityGroupRequest createRequest = CreateSecurityGroupRequest.builder()
+            .groupName(groupName)
+            .description(groupDesc)
+            .vpcId(vpcId)
+            .build();
+
+        return getAsyncClient().createSecurityGroup(createRequest)
+            .thenCompose(createResponse -> {
+                String groupId = createResponse.groupId();
+
+                // Waiter to wait until the security group exists
+                Ec2AsyncWaiter waiter = getAsyncClient().waiter();
+                DescribeSecurityGroupsRequest describeRequest = DescribeSecurityGroupsRequest.builder()
+                    .groupIds(groupId)
+                    .build();
+
+                CompletableFuture<WaiterResponse<DescribeSecurityGroupsResponse>> waiterFuture =
+                    waiter.waitUntilSecurityGroupExists(describeRequest);
+
+                return waiterFuture.thenCompose(waiterResponse -> {
+                    IpRange ipRange = IpRange.builder()
+                        .cidrIp(myIpAddress + "/32")
+                        .build();
+
+                    IpPermission ipPerm = IpPermission.builder()
+                        .ipProtocol("tcp")
+                        .toPort(80)
+                        .fromPort(80)
+                        .ipRanges(ipRange)
+                        .build();
+
+                    IpPermission ipPerm2 = IpPermission.builder()
+                        .ipProtocol("tcp")
+                        .toPort(22)
+                        .fromPort(22)
+                        .ipRanges(ipRange)
+                        .build();
+
+                    AuthorizeSecurityGroupIngressRequest authRequest = AuthorizeSecurityGroupIngressRequest.builder()
+                        .groupName(groupName)
+                        .ipPermissions(ipPerm, ipPerm2)
+                        .build();
+
+                    return getAsyncClient().authorizeSecurityGroupIngress(authRequest)
+                        .thenApply(authResponse -> groupId);
+                });
+            })
+            .whenComplete((result, exception) -> {
+                if (exception != null) {
+                    if (exception instanceof CompletionException && exception.getCause() instanceof Ec2Exception) {
+                        throw (Ec2Exception) exception.getCause();
+                    } else {
+                        throw new RuntimeException("Failed to create security group: " + exception.getMessage(), exception);
+                    }
+                }
+            });
+    }
+
+```
+
+
 Examples should use JDK 17+ and use a Java Text blocks for large amount of text. Single sentences can still use System.out.println(). 
 
 ```
