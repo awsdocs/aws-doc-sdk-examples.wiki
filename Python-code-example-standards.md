@@ -320,6 +320,9 @@ class KeyspaceWrapper:
   - Include descriptive comment blocks for all classes and methods.
   - Use `param` tag comments for each parameter and method response.
 
+- Functions:
+ - Include type hints for function declarations.
+
 - Logging:
   - Use the `logging` module rather than print statements.
   - Set up a logger at the module level.
