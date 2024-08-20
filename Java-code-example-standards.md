@@ -55,6 +55,7 @@ Here is the calling code that gets the return value (computeEnvironmentArn) and 
 
 Note this is a common pattern. That is returning a `CompletableFuture` instance, getting the return value, and handling exceptions in the calling code.
 
+ALso notice use of logger.info vs System.out.println(). Moving forward, the use of logger.info() is used.
 WHere API support Waiters, use them. 
 
 ```
