@@ -30,7 +30,7 @@ object to the calling code where it gets the value or handles the error. Errors 
         CompletableFuture<CreateComputeEnvironmentResponse> response = getAsyncClient().createComputeEnvironment(environmentRequest);
         response.whenComplete((resp, ex) -> {
             if (resp != null) {
-                System.out.println("Compute environment created successfully.");
+                logger.info("Compute environment created successfully.");
             } else {
                 throw (RuntimeException) t;
             }
@@ -125,7 +125,7 @@ public CompletableFuture<String> createSecurityGroupAsync(String groupName, Stri
 Examples should use JDK 17+ and use a Java Text blocks for large amount of text. Single sentences can still use System.out.println(). 
 
 ```
-System.out.println("""
+logger.info("""
             The Amazon Elastic Container Registry (ECR) is a fully-managed Docker container registry 
             service provided by AWS. It allows developers and organizations to securely 
             store, manage, and deploy Docker container images. 
@@ -212,7 +212,7 @@ Integration tests should be marked with @Tag("IntegrationTest"). Also, use  @Ord
     @Order(1)
     public void describeVoicesSample() {
         assertDoesNotThrow(() ->DescribeVoicesSample.describeVoice(polly));
-        System.out.println("describeVoicesSample test passed");
+        logger.info("describeVoicesSample test passed");
     }
 ```
 
