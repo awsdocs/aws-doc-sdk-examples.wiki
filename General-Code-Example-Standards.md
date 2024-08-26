@@ -56,11 +56,19 @@
   <summary><h2>Error Handling</h2></summary>
 
 ### Guidelines
-* Each discrete service call with specific exceptions (such as "resource not found" or "resource already exists") should demonstrate capturing at least one possible exception and handling it appropriately. 
+* Each discrete service call with specific exceptions (such as "resource not found" or "resource already exists") should follow the appropriate spec to handle the error gracefully.
+  * If a spec is not available for an API call, exceptions should be extended with additional information about the action that the API call is being made for, and then raised as appropriate for the language.
 * Examples should not break/quit for their exception handling unless there is a reason to do so, so that resources can be cleaned up gracefully.
 
 ### Specification Instructions
-* Indicate which specific exception should be handled, and what should happen when that exception is caught.
+* Each discrete service call with specific exceptions (such as "resource not found" or "resource already exists") should have an appropriate action to inform the user.
+  * **Examples:**
+  * A call to Create a resource that results in Resource Exists
+    * If the scenario can continue with any resource having the same name, the scenario spec may opt to inform the user and continue.
+    * If the scenario must have the specific resource it attempted to create, the scenario spec should inform the user with an error and finish (possibly without cleanup).
+  * A call to Describe resource that does not exist
+    * The scenario should warn the user that the resource does not exist, and may either continue execution if the resource is optional to the completion of the scenario or may skip to clean up of created resources if the resource was critical to the completion of the scenario.
+* Some SDKs have modeled exceptions, while others have generic exceptions with string error codes and messages. The latter can be especially confusing to users, and scenarios should take care to properly identify either type of exception.
 </details>
 
 <details>
