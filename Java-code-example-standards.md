@@ -12,45 +12,63 @@ perform asynchronous service calls. The method returns a `CompletableFuture`
 object to the calling code where it gets the value or handles the error. Errors are detected within the `CompletableFuture#whenComplete()` method and thrown as a `RuntimeException`.
 
 ```
- public CompletableFuture<CreateComputeEnvironmentResponse> createComputeEnvironmentAsync(
-        String computeEnvironmentName, String batchIAMRole, String subnet, String secGroup) {
-        CreateComputeEnvironmentRequest environmentRequest = CreateComputeEnvironmentRequest.builder()
-            .computeEnvironmentName(computeEnvironmentName)
-            .type(CEType.MANAGED)
-            .state(CEState.ENABLED)
-            .computeResources(ComputeResource.builder()
-                .type(CRType.FARGATE)
-                .maxvCpus(256)
-                .subnets(Collections.singletonList(subnet))
-                .securityGroupIds(Collections.singletonList(secGroup))
-                .build())
-            .serviceRole(batchIAMRole)
+// snippet-start:[ec2.java2.create_key_pair.main]
+    /**
+     * Creates a new key pair asynchronously.
+     *
+     * @param keyName the name of the key pair to create
+     * @param fileName the name of the file to write the key material to
+     * @return a {@link CompletableFuture} that represents the asynchronous operation
+     *         of creating the key pair and writing the key material to a file
+     */
+    public CompletableFuture<CreateKeyPairResponse> createKeyPairAsync(String keyName, String fileName) {
+        CreateKeyPairRequest request = CreateKeyPairRequest.builder()
+            .keyName(keyName)
             .build();
 
-        CompletableFuture<CreateComputeEnvironmentResponse> response = getAsyncClient().createComputeEnvironment(environmentRequest);
-        response.whenComplete((resp, ex) -> {
-            if (resp != null) {
-                logger.info("Compute environment created successfully.");
+        CompletableFuture<CreateKeyPairResponse> responseFuture = getAsyncClient().createKeyPair(request);
+        responseFuture.whenComplete((response, exception) -> {
+            if (response != null) {
+                try {
+                    BufferedWriter writer = new BufferedWriter(new FileWriter(fileName));
+                    writer.write(response.keyMaterial());
+                    writer.close();
+                } catch (IOException e) {
+                    throw new RuntimeException("Failed to write key material to file: " + e.getMessage(), e);
+                }
             } else {
-                throw (RuntimeException) t;
+                throw new RuntimeException("Failed to create key pair: " + exception.getMessage(), exception);
             }
         });
 
-        return response;
+        return responseFuture;
     }
+   // snippet-end:[ec2.java2.create_key_pair.main]
+
 ```
 
-Here is the calling code that gets the return value (computeEnvironmentArn) and handles any exceptions. 
+Here is the calling code that gets the return value (computeEnvironmentArn) and handles any exceptions. In this example, handles the resource exists.
 ```
- try {
-        CompletableFuture<CreateComputeEnvironmentResponse> future = batchActions.createComputeEnvironmentAsync(computeEnvironmentName, batchIAMRole, subnet, secGroup);
-        CreateComputeEnvironmentResponse response = future.join(); // Get the value.
-        logger.info("Compute Environment ARN: {}", response.computeEnvironmentArn());
-     
-   } catch (RuntimeException rte) {
-        logger.error("A Batch exception occurred: {}", rte.getCause() != null ? rte.getCause().getMessage() : rte.getMessage());
-        return;
-   }
+  try {
+            CompletableFuture<CreateKeyPairResponse> future = ec2Actions.createKeyPairAsync(keyName, fileName);
+            CreateKeyPairResponse response = future.join();
+            logger.info("Key Pair successfully created. Key Fingerprint: " + response.keyFingerprint());
+
+        } catch (RuntimeException rt) {
+            Throwable cause = rt.getCause();
+            if (cause instanceof Ec2Exception ec2Ex) {
+                if (ec2Ex.getMessage().contains("already exists")) {
+                    // Key pair already exists.
+                    logger.info("The key pair '" + keyName + "' already exists. Moving on...");
+                } else {
+                    logger.info("EC2 error occurred: Error message: {}, Error code {}", ec2Ex.getMessage(), ec2Ex.awsErrorDetails().errorCode());
+                    return;
+                }
+            } else {
+                logger.info("An unexpected error occurred: " + (rt.getMessage()));
+                return;
+            }
+        }
 ```
 
 Note this is a common pattern. That is returning a `CompletableFuture` instance, getting the return value, and handling exceptions in the calling code.
