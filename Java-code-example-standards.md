@@ -47,7 +47,7 @@ object to the calling code where it gets the value or handles the error. Errors 
 
 ```
 
-Here is the calling code that gets the return value (computeEnvironmentArn) and handles any exceptions. In this example, handles the resource exists.
+Here is the calling code that gets the return value and handles any exceptions. In this example, it handles the resource exists.
 ```
   try {
             CompletableFuture<CreateKeyPairResponse> future = ec2Actions.createKeyPairAsync(keyName, fileName);
