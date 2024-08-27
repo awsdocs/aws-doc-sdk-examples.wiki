@@ -138,7 +138,26 @@ public CompletableFuture<String> createSecurityGroupAsync(String groupName, Stri
     }
 
 ```
+WHen an Async Service client has a paginator method, use it. 
+```
+public CompletableFuture<Void> listAllObjectsAsync(String bucketName) {
+        ListObjectsV2Request initialRequest = ListObjectsV2Request.builder()
+            .bucket(bucketName)
+            .maxKeys(1)
+            .build();
 
+        ListObjectsV2Publisher paginator = getAsyncClient().listObjectsV2Paginator(initialRequest);
+        return paginator.subscribe(response -> {
+            response.contents().forEach(s3Object -> {
+                logger.info("Object key: " + s3Object.key());
+            });
+        }).thenRun(() -> {
+            logger.info("Successfully listed all objects in the bucket: " + bucketName);
+        }).exceptionally(ex -> {
+            throw new RuntimeException("Failed to list objects", ex);
+        });
+    }
+```
 
 Examples should use JDK 17+ and use a Java Text blocks for large amount of text. Single sentences can still use System.out.println(). 
 
