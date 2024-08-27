@@ -138,7 +138,7 @@ public CompletableFuture<String> createSecurityGroupAsync(String groupName, Stri
     }
 
 ```
-WHen an Async Service client has a paginator method, use it. 
+Example usage of paginators as per the general standards. 
 ```
 public CompletableFuture<Void> listAllObjectsAsync(String bucketName) {
         ListObjectsV2Request initialRequest = ListObjectsV2Request.builder()
