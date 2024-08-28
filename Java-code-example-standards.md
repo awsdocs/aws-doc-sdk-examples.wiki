@@ -28,20 +28,18 @@ object to the calling code where it gets the value or handles the error. Errors 
 
         return getAsyncClient().createKeyPair(request)
                   .whenComplete((response, exception) -> {
-            if (response != null) {
-                try {
-                    BufferedWriter writer = new BufferedWriter(new FileWriter(fileName));
-                    writer.write(response.keyMaterial());
-                    writer.close();
-                } catch (IOException e) {
-                    throw new RuntimeException("Failed to write key material to file: " + e.getMessage(), e);
+                      if (response != null) {
+                          try {
+                              BufferedWriter writer = new BufferedWriter(new FileWriter(fileName));
+                              writer.write(response.keyMaterial());
+                              writer.close();
+                          } catch (IOException e) {
+                             throw new RuntimeException("Failed to write key material to file: " + e.getMessage(), e);
+                          }
+                      } else {
+                             throw new RuntimeException("Failed to create key pair: " + exception.getMessage(), exception);
                 }
-            } else {
-                throw new RuntimeException("Failed to create key pair: " + exception.getMessage(), exception);
-            }
-        });
-
-        return responseFuture;
+           });
     }
    // snippet-end:[ec2.java2.create_key_pair.main]
 
