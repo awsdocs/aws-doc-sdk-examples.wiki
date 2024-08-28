@@ -26,8 +26,8 @@ object to the calling code where it gets the value or handles the error. Errors 
             .keyName(keyName)
             .build();
 
-        CompletableFuture<CreateKeyPairResponse> responseFuture = getAsyncClient().createKeyPair(request);
-        responseFuture.whenComplete((response, exception) -> {
+        return getAsyncClient().createKeyPair(request)
+                  .whenComplete((response, exception) -> {
             if (response != null) {
                 try {
                     BufferedWriter writer = new BufferedWriter(new FileWriter(fileName));
