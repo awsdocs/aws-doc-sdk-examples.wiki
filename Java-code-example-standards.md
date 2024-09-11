@@ -9,8 +9,11 @@ Service folders with examples should follow the common structure that uses folde
 
 For all scenarios, code examples should use the Java Async client. The following code demonstrates how to 
 perform asynchronous service calls. The method returns a `CompletableFuture` 
-object to the calling code where it gets the value or handles the error. Errors are detected within the `CompletableFuture#whenComplete()` method and thrown as a `RuntimeException`.
+object to the calling code where it gets the value or handles the error. 
 
+### Example of a service call where the calling code does not use the result of the `CompletableFuture`
+
+Use the the `CompletableFuture#whenComplete()` method as the final completion stage. Consume the results or throw the exception as a `RuntimeException` for the calling code to handle.
 ```
 // snippet-start:[ec2.java2.create_key_pair.main]
     /**
@@ -42,6 +45,21 @@ object to the calling code where it gets the value or handles the error. Errors 
                 });
     }
    // snippet-end:[ec2.java2.create_key_pair.main]
+
+```
+### Example of a service call where the calling code uses the result of the `CompletableFuture`
+
+Use the `CompletableFuture#handle()` as the final completion stage. If the `CompletableFuture` completes successfully, the result is returned, otherwise errors are detected and thrown as a `RuntimeException` that are handled by the calling code.
+```
+        return getAsyncClient().createDomain(domainRequest)
+                .handle( (createResponse, throwable) -> {
+                    if (createResponse != null) {
+                        logger.info("Domain status is {}", createResponse.domainStatus().changeProgressDetails().configChangeStatusAsString());
+                        logger.info("Domain Id is {}", createResponse.domainStatus().domainId());
+                        return createResponse.domainStatus().domainId();
+                    }
+                    throw new RuntimeException("Failed to create domain", throwable);
+                });
 
 ```
 
