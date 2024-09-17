@@ -5,6 +5,37 @@
 The [code example team standards](https://github.com/awsdocs/aws-doc-sdk-examples/wiki/General-Code-Example-Standards
 ) covers the guidelines that are common to all projects.
 
+### Client creation
+
+In the case of single-action examples, create the client inside the action:
+```javascript
+import { CreateBucketCommand, S3Client } from "@aws-sdk/client-s3";
+
+export const main = async () => {
+  const client = new S3Client({});
+  const command = new CreateBucketCommand({
+    // The name of the bucket. Bucket names are unique and have several other constraints.
+    // See https://docs.aws.amazon.com/AmazonS3/latest/userguide/bucketnamingrules.html
+    Bucket: "bucket-name",
+  });
+
+  try {
+    const { Location } = await client.send(command);
+    console.log(`Bucket created with location ${Location}`);
+  } catch (err) {
+    console.error(err);
+  }
+};
+```
+
+In the case of Scenarios, the client should be created externally and passed in to the Scenario state:
+```javascript
+export const ec2Scenario = new Scenario(
+  "EC2",
+  [],
+  { ec2Client: new EC2Client({}), errors: [] },
+);
+
 ### Directory structure
 
 - `javascriptv3` is considered the project root.
