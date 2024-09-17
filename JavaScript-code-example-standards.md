@@ -59,6 +59,7 @@ export const ec2Scenario = new Scenario(
       tests/
         {integ-test-name}.integration.test.js
         {unit-test-name}.unit.test.js
+      hello.js
       package.json
       README.md
       vite.config.js
