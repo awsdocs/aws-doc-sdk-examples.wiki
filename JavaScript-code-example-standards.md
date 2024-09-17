@@ -35,6 +35,7 @@ export const ec2Scenario = new Scenario(
   [],
   { ec2Client: new EC2Client({}), errors: [] },
 );
+```
 
 ### Directory structure
 
