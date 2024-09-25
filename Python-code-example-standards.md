@@ -10,7 +10,8 @@ This document summarizes important points for writing and reviewing code example
         2. Scenarios should include an init function that takes the service wrapper as a parameter.
         3. Scenarios should include a run_scenario method that runs the scenario.
         4. Scenario files should begin with a descriptive comment block describing the steps of the scenario.
-        ```# Copyright Amazon.com, Inc. or its affiliates. All Rights Reserved.
+        ```
+            # Copyright Amazon.com, Inc. or its affiliates. All Rights Reserved.
             # SPDX-License-Identifier: Apache-2.0
             
             import logging
@@ -427,7 +428,9 @@ This document summarizes important points for writing and reviewing code example
         1. Wrapper methods should provide additional context when calling service actions. For example, specify certain parameters and return true or false. Do not use Request/Response classes directly as the parameter and response types.
         2. Wrapper classes should include a from_client method that initializes the service client. This client should be reused throughout the wrapper class.
         3. Wrapper classes should include a class declaration snippet to include in the Code Library metadata.
-```# Copyright Amazon.com, Inc. or its affiliates. All Rights Reserved.
+
+```
+            # Copyright Amazon.com, Inc. or its affiliates. All Rights Reserved.
             # SPDX-License-Identifier: Apache-2.0
             import logging
             from typing import Any, Dict, List, Optional, Union
@@ -632,7 +635,6 @@ This document summarizes important points for writing and reviewing code example
                         (ip for ip in elastic_ips if ip.allocation_id == allocation_id), None
                     )
             
-            
             # snippet-end:[python.example_code.ec2.ElasticIpWrapper.class]
 ```
 
@@ -650,8 +652,8 @@ This document summarizes important points for writing and reviewing code example
     4. Testing.
         1. All wrapper methods and scenario methods should have test coverage.
         2. Unit tests should use the established service method stubbing patterns for testing. Here is an example:
-```
-# Copyright Amazon.com, Inc. or its affiliates. All Rights Reserved.
+
+```# Copyright Amazon.com, Inc. or its affiliates. All Rights Reserved.
 # SPDX-License-Identifier: Apache-2.0
 
 from botocore.exceptions import ClientError
@@ -724,7 +726,8 @@ def test_create_keyspace_error(mock_mgr, caplog, error, stop_on_index):
     assert error in caplog.text
 ```
 
-        1. Integration tests should be marked with @pytest.mark.integ.  Here is an example:
+1. Integration tests should be marked with @pytest.mark.integ.  Here is an example:
+
 
 ```
 # Copyright Amazon.com, Inc. or its affiliates. All Rights Reserved.
@@ -768,13 +771,15 @@ def test_scenario_happy_path(capsys):
     assert "Thanks for watching!" in capt.out
 ```
 
+
 1. Metadata Snippet Contents
     1. Metadata for Action examples should contain at minimum the following snippets.
         1. A declaration snippet, to show the service and class setup.
         2. A snippet to show the action itself within context.
         3. If more than one variation of the Action is included, use descriptions in the metadata to explain the differences.
     2. Metadata for Scenario examples can contain the entire wrapper and scenario code, but should include descriptions for both.
-``` 
+
+```
 keyspaces_CreateKeyspace:
           languages:
             Python:
