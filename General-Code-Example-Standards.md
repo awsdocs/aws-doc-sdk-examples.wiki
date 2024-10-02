@@ -84,6 +84,24 @@
 </details>
 
 <details>
+  <summary><h2>S3 Bucket Names</h2></summary>
+
+### Guidelines
+* When creating a new bucket
+  * A bucket prefix should already be stored in the environment variable: `S3_BUCKET_NAME_PREFIX`. 
+  * If no prefix is stored in the environment variable, the example should fail. We should not create buckets without a user provided prefix.
+  * The bucket prefix is postfixed with a unique id before use.
+* When referencing an existing bucket
+  * Access existing bucket names in whatever fashion is most appropriate, just don’t use S3_BUCKET_NAME_PREFIX
+* Integration tests
+  * The same rules for new buckets apply to integration tests. If a user chooses to run our tests, but does not provide S3_BUCKET_NAME_PREFIX, the tests should fail.
+
+### Specification Instructions
+* Specifications should identify places where use of the `S3_BUCKET_NAME_PREFIX` environment variable is required.
+
+</details>
+
+<details>
   <summary><h2>Security (Username/Passwords)</h2></summary>
 
 ### Guidelines
