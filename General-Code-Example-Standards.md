@@ -88,9 +88,9 @@
 
 ### Guidelines
 * When creating a new bucket
-  * A bucket prefix should already be stored in the environment variable: `S3_BUCKET_NAME_PREFIX`. 
-  * If no prefix is stored in the environment variable, the example should fail. We should not create buckets without a user provided prefix.
-  * The bucket prefix is postfixed with a unique id before use.
+  * A user provided prefix for bucket names is required.
+  * Assume the existence of an environment variable, `S3_BUCKET_NAME_PREFIX`, that can be used if needed.
+  * The bucket prefix is postfixed with a unique id before use. e.g. `${S3_BUCKET_NAME_PREFIX}-${uuid()}`
 * When referencing an existing bucket
   * Access existing bucket names in whatever fashion is most appropriate, just don’t use `S3_BUCKET_NAME_PREFIX`
 * Integration tests
