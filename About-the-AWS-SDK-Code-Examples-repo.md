@@ -14,7 +14,7 @@ Most of the examples in the repo are automatically included by the AWS SDK Code 
 - [Detect people and objects in a video with Amazon Rekognition using an AWS SDK](https://docs.aws.amazon.com/rekognition/latest/dg/example_cross_RekognitionVideoDetection_section.html)
 
 ## How we prioritize contributions and requests
-Our team evaluates all new suggestions or contributions for the following:
+Our team reviews all new suggestions or contributions, evaluating them for the following:
 - Clarity
 - Relevance
 - Feasibility
