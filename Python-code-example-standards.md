@@ -643,12 +643,15 @@ This document summarizes important points for writing and reviewing code example
         1. All classes and methods should include a descriptive comment block.
         2. All methods should include param tag comments for each parameter and the method response.
     2. Logging
-        1. Use the logging module for logging rather than print statements.
+        1. Use the logging module for logging rather than print statements. 
+             1. Note: User interactions may still use print statements.
         2. Set up a logger at the module level and use it within classes and functions.
     3. Error Handling.
         1. Use try and except blocks to handle potential errors gracefully.
         2. Log error messages using the logger.
         3. Raise exceptions when appropriate after logging the error.
+    4. Function signatures.
+        1. Function signatures should include type hints.
     4. Testing.
         1. All wrapper methods and scenario methods should have test coverage.
         2. Unit tests should use the established service method stubbing patterns for testing. Here is an example:
