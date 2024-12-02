@@ -17,7 +17,7 @@
       *  [Kotlin code example standards](https://github.com/awsdocs/aws-doc-sdk-examples/wiki/Kotlin-code-example-standards)
       *  [Java code example standards](https://github.com/awsdocs/aws-doc-sdk-examples/wiki/Java-code-example-standards)
       *  [JavaScript code example standards](https://github.com/awsdocs/aws-doc-sdk-examples/wiki/JavaScript-code-example-standards)
-      *  [PHP code example standards](https://github.com/awsdocs/aws-doc-sdk-examples/wiki/PHP-code-example-standards) (Coming Soon)
+      *  [PHP code example standards](https://github.com/awsdocs/aws-doc-sdk-examples/wiki/PHP-code-example-standards)
       *  [Python code example standards](https://github.com/awsdocs/aws-doc-sdk-examples/wiki/Python-code-example-standards)
       *  [Swift code example standards](https://github.com/awsdocs/aws-doc-sdk-examples/wiki/Swift-code-example-standards) (Coming Soon)
       *  [SAP-ABAP code example standards](https://github.com/awsdocs/aws-doc-sdk-examples/wiki/SAP-ABAP-code-example-standards) (Coming Soon)
