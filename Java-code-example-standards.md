@@ -11,7 +11,7 @@ For all scenarios, code examples should use the Java Async client. The following
 perform asynchronous service calls. The method returns a `CompletableFuture` 
 object to the calling code where it gets the value or handles the error. 
 
-### Example of a service call where the calling code does not use the result of the `CompletableFuture`
+### Example of a service call that uses `CompletableFuture#whenComplete`
 
 Use the `CompletableFuture#whenComplete()` method as the final completion stage to handle both successful responses and exceptions in a structured way. This approach ensures that results are properly consumed while exceptions are not silently ignored. For instance, if a `ResourceNotFoundException` occurs, the code should rethrow it as a `CompletionException` with a clear and actionable message. By doing so, errors remain visible to the caller, enabling better debugging and error propagation. This pattern prevents swallowed exceptions, maintains predictable execution flow, and ensures that meaningful error messages are preserved.
 
@@ -56,48 +56,6 @@ Use the `CompletableFuture#whenComplete()` method as the final completion stage 
 
 
 ```
-### Example of a service call where the calling code uses the result of the `CompletableFuture`
-
-Use the `CompletableFuture#handle()` as the final completion stage. If the `CompletableFuture` completes successfully, the result is returned, otherwise errors are detected and thrown as a `RuntimeException` that are handled by the calling code.
-```
-        return getAsyncClient().createDomain(domainRequest)
-                .handle( (createResponse, throwable) -> {
-                    if (createResponse != null) {
-                        logger.info("Domain status is {}", createResponse.domainStatus().changeProgressDetails().configChangeStatusAsString());
-                        logger.info("Domain Id is {}", createResponse.domainStatus().domainId());
-                        return createResponse.domainStatus().domainId();
-                    }
-                    throw new RuntimeException("Failed to create domain", throwable);
-                });
-
-```
-
-Here is the calling code that gets the return value and handles any exceptions. In this example, it handles the resource exists.
-```
-  try {
-            CompletableFuture<CreateKeyPairResponse> future = ec2Actions.createKeyPairAsync(keyName, fileName);
-            CreateKeyPairResponse response = future.join();
-            logger.info("Key Pair successfully created. Key Fingerprint: " + response.keyFingerprint());
-
-        } catch (RuntimeException rt) {
-            Throwable cause = rt.getCause();
-            if (cause instanceof Ec2Exception ec2Ex) {
-                if (ec2Ex.getMessage().contains("already exists")) {
-                    // Key pair already exists.
-                    logger.info("The key pair '" + keyName + "' already exists. Moving on...");
-                } else {
-                    logger.info("EC2 error occurred: Error message: {}, Error code {}", ec2Ex.getMessage(), ec2Ex.awsErrorDetails().errorCode());
-                    return;
-                }
-            } else {
-                logger.info("An unexpected error occurred: " + (rt.getMessage()));
-                return;
-            }
-        }
-```
-
-Note this is a common pattern. That is returning a `CompletableFuture` instance, getting the return value, and handling exceptions in the calling code.
-
 ALso notice use of logger.info vs System.out.println(). Moving forward, the use of logger.info() is used.
 
 When the AWS SDK for Java SDK support Waiters, use them. 
