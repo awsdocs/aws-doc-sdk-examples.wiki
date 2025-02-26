@@ -13,38 +13,47 @@ object to the calling code where it gets the value or handles the error.
 
 ### Example of a service call where the calling code does not use the result of the `CompletableFuture`
 
-Use the the `CompletableFuture#whenComplete()` method as the final completion stage. Consume the results or throw the exception as a `RuntimeException` for the calling code to handle.
-```
-// snippet-start:[ec2.java2.create_key_pair.main]
-    /**
-     * Creates a new key pair asynchronously.
-     *
-     * @param keyName the name of the key pair to create
-     * @param fileName the name of the file to write the key material to
-     * @return a {@link CompletableFuture} that represents the asynchronous operation
-     *         of creating the key pair and writing the key material to a file
-     */
-    public CompletableFuture<CreateKeyPairResponse> createKeyPairAsync(String keyName, String fileName) {
-        CreateKeyPairRequest request = CreateKeyPairRequest.builder()
-                .keyName(keyName)
-                .build();
+Use the `CompletableFuture#whenComplete()` method as the final completion stage to handle both successful responses and exceptions in a structured way. This approach ensures that results are properly consumed while exceptions are not silently ignored. For instance, if a `ResourceNotFoundException` occurs, the code should rethrow it as a `CompletionException` with a clear and actionable message. By doing so, errors remain visible to the caller, enabling better debugging and error propagation. This pattern prevents swallowed exceptions, maintains predictable execution flow, and ensures that meaningful error messages are preserved.
 
-        return getAsyncClient().createKeyPair(request)
-                .whenComplete((response, exception) -> {
-                    if (response != null) {
-                        try {
-                            BufferedWriter writer = new BufferedWriter(new FileWriter(fileName));
-                            writer.write(response.keyMaterial());
-                            writer.close();
-                        } catch (IOException e) {
-                            throw new RuntimeException("Failed to write key material to file: " + e.getMessage(), e);
-                        }
-                    } else {
-                        throw new RuntimeException("Failed to create key pair: " + exception.getMessage(), exception);
+```
+// snippet-start:[entityres.java2_check_matching_workflow.main]
+    /**
+     * Checks the status of a workflow asynchronously.
+     *
+     * @param jobId        the ID of the job to check
+     * @param workflowName the name of the workflow to check
+     * @return a CompletableFuture that resolves to a boolean value indicating whether the workflow has completed
+     * successfully
+     */
+    public CompletableFuture<GetMatchingJobResponse> checkWorkflowStatusCompleteAsync(String jobId, String workflowName) {
+        GetMatchingJobRequest request = GetMatchingJobRequest.builder()
+            .jobId(jobId)
+            .workflowName(workflowName)
+            .build();
+
+        return getResolutionAsyncClient().getMatchingJob(request)
+            .whenComplete((response, exception) -> {
+                if (response != null) {
+                    // Process the response and log the job status.
+                    logger.info("Job status: " + response.status());
+                } else {
+                    // Ensure exception is not null before accessing its cause.
+                    if (exception == null) {
+                        throw new CompletionException("An unknown error occurred while checking job status.", null);
                     }
-                });
+
+                    Throwable cause = exception.getCause();
+                    if (cause instanceof ResourceNotFoundException) {
+                        throw new CompletionException("The requested resource was not found while checking the job status.", cause);
+                    }
+
+                    // Wrap other AWS exceptions in a CompletionException.
+                    throw new CompletionException("Failed to check job status: " + exception.getMessage(), exception);
+                }
+            });
     }
-   // snippet-end:[ec2.java2.create_key_pair.main]
+    // snippet-end:[entityres.java2_check_matching_workflow.main]
+
 
 ```
 ### Example of a service call where the calling code uses the result of the `CompletableFuture`
