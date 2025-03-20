@@ -22,29 +22,29 @@ Use the `CompletableFuture#whenComplete()` method as the final completion stage 
      *
      * @param routeCalcName the name of the route calculator to be created
      */
-    public CompletableFuture<CreateRouteCalculatorResponse> createRouteCalculator(String routeCalcName) {
-        String dataSource = "Esri"; // or "Here"
-        CreateRouteCalculatorRequest request = CreateRouteCalculatorRequest.builder()
-            .calculatorName(routeCalcName)
-            .dataSource(dataSource)
+     public CompletableFuture<String> createMap(String mapName) {
+        MapConfiguration configuration = MapConfiguration.builder()
+            .style("VectorEsriNavigation")
             .build();
 
-        return getClient().createRouteCalculator(request)
+        CreateMapRequest mapRequest = CreateMapRequest.builder()
+            .mapName(mapName)
+            .configuration(configuration)
+            .description("A map created using the Java V2 API")
+            .build();
+
+        return getClient().createMap(mapRequest)
             .whenComplete((response, exception) -> {
                 if (exception != null) {
                     Throwable cause = exception.getCause();
-                    if (cause instanceof ConflictException) {
-                        throw new CompletionException("A conflict error occurred: " + cause.getMessage(), cause);
+                    if (cause instanceof ServiceQuotaExceededException) {
+                        throw new CompletionException("The operation was denied because the request would exceed the maximum quota.", cause);
                     }
-                    throw new CompletionException("Failed to create route calculator: " + exception.getMessage(), exception);
+                    throw new CompletionException("Failed to create map: " + exception.getMessage(), exception);
                 }
-
-                if (response == null) {
-                    throw new CompletionException("No response received while creating route calculator.", null);
-                }
-            });
+            })
+            .thenApply(response -> response.mapArn()); // Return the map ARN
     }
-
 ```
 
 When the AWS SDK for Java SDK support Waiters, use them. 
