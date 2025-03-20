@@ -16,11 +16,12 @@ object to the calling code where it gets the value or handles the error.
 Use the `CompletableFuture#whenComplete()` method as the final completion stage to handle both successful responses and exceptions in a structured way. This approach ensures that results are properly consumed while exceptions are not silently ignored. For instance, if a `ResourceNotFoundException` occurs, the code should rethrow it as a `CompletionException` with a clear and actionable message. By doing so, errors remain visible to the caller, enabling better debugging and error propagation. This pattern prevents swallowed exceptions, maintains predictable execution flow, and ensures that meaningful error messages are preserved.
 
 ```
-// snippet-start:[entityres.java2_check_matching_workflow.main]
-    /**
-     * Creates a new route calculator with the specified name and data source.
+   /**
+     * Creates a new map with the specified name and configuration.
      *
-     * @param routeCalcName the name of the route calculator to be created
+     * @param mapName the name of the map to be created
+     * @return a {@link CompletableFuture} that, when completed, will contain the Amazon Resource Name (ARN) of the created map
+     * @throws CompletionException if an error occurs while creating the map, such as exceeding the service quota
      */
      public CompletableFuture<String> createMap(String mapName) {
         MapConfiguration configuration = MapConfiguration.builder()
