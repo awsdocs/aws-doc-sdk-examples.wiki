@@ -18,45 +18,34 @@ Use the `CompletableFuture#whenComplete()` method as the final completion stage 
 ```
 // snippet-start:[entityres.java2_check_matching_workflow.main]
     /**
-     * Checks the status of a workflow asynchronously.
+     * Creates a new route calculator with the specified name and data source.
      *
-     * @param jobId        the ID of the job to check
-     * @param workflowName the name of the workflow to check
-     * @return a CompletableFuture that resolves to a boolean value indicating whether the workflow has completed
-     * successfully
+     * @param routeCalcName the name of the route calculator to be created
      */
-    public CompletableFuture<GetMatchingJobResponse> checkWorkflowStatusCompleteAsync(String jobId, String workflowName) {
-        GetMatchingJobRequest request = GetMatchingJobRequest.builder()
-            .jobId(jobId)
-            .workflowName(workflowName)
+    public CompletableFuture<CreateRouteCalculatorResponse> createRouteCalculator(String routeCalcName) {
+        String dataSource = "Esri"; // or "Here"
+        CreateRouteCalculatorRequest request = CreateRouteCalculatorRequest.builder()
+            .calculatorName(routeCalcName)
+            .dataSource(dataSource)
             .build();
 
-        return getResolutionAsyncClient().getMatchingJob(request)
+        return getClient().createRouteCalculator(request)
             .whenComplete((response, exception) -> {
-                if (response != null) {
-                    // Process the response and log the job status.
-                    logger.info("Job status: " + response.status());
-                } else {
-                    // Ensure exception is not null before accessing its cause.
-                    if (exception == null) {
-                        throw new CompletionException("An unknown error occurred while checking job status.", null);
-                    }
-
+                if (exception != null) {
                     Throwable cause = exception.getCause();
-                    if (cause instanceof ResourceNotFoundException) {
-                        throw new CompletionException("The requested resource was not found while checking the job status.", cause);
+                    if (cause instanceof ConflictException) {
+                        throw new CompletionException("A conflict error occurred: " + cause.getMessage(), cause);
                     }
+                    throw new CompletionException("Failed to create route calculator: " + exception.getMessage(), exception);
+                }
 
-                    // Wrap other AWS exceptions in a CompletionException.
-                    throw new CompletionException("Failed to check job status: " + exception.getMessage(), exception);
+                if (response == null) {
+                    throw new CompletionException("No response received while creating route calculator.", null);
                 }
             });
     }
-    // snippet-end:[entityres.java2_check_matching_workflow.main]
-
 
 ```
-ALso notice use of logger.info vs System.out.println(). Moving forward, the use of logger.info() is used.
 
 When the AWS SDK for Java SDK support Waiters, use them. 
 
