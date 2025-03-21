@@ -28,6 +28,8 @@ suspend fun getRepositoryURI(repoName: String?): String? {
     }
 ```
 
+A Kotlin method follows a client-managed exception handling pattern, which eliminates the need to explicitly catch and rethrow exceptions, unlike in Java. In Kotlin, the AWS SDK functions (client.createMap) are suspend functions that inherently throw exceptions when errors occur. The client automatically propagates exceptions, so manual handling (like in Java) is not necessary.
+
 Examples should use JDK 17+ and string interpolation ($repoName).
 
 ```
