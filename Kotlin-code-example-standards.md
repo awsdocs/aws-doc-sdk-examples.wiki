@@ -9,23 +9,22 @@ Service folders with examples should follow the common structure that uses folde
 Code examples that use a Kotlin client should follow the Client Builder Pattern, which is a common design pattern used with Kotlin. In addition, the method that uses the Kotlin client has to be a suspend function that adheres to Kotlin coroutine functionality.
 
 ```
-suspend fun getRepositoryURI(repoName: String?): String? {
-        require(!(repoName == null || repoName.isEmpty())) { "Repository name cannot be null or empty" }
-        val request =
-            DescribeRepositoriesRequest {
-                repositoryNames = listOf(repoName)
-            }
-
-        EcrClient { region = "us-east-1" }.use { ecrClient ->
-            val describeRepositoriesResponse = ecrClient.describeRepositories(request)
-            if (!describeRepositoriesResponse.repositories?.isEmpty()!!) {
-                return describeRepositoriesResponse?.repositories?.get(0)?.repositoryUri
-            } else {
-                println("No repositories found for the given name.")
-                return ""
-            }
-        }
+suspend fun createMap(mapName: String): String {
+    val configuration = MapConfiguration {
+        style = "VectorEsriNavigation"
     }
+
+    val mapRequest = CreateMapRequest {
+        this.mapName = mapName
+        this.configuration = configuration
+        description = "A map created using the Kotlin SDK"
+    }
+
+    LocationClient { region = "us-east-1" }.use  { client ->
+        val response = client.createMap(mapRequest)
+        return response.mapArn
+    }
+}
 ```
 
 The AWS SDK for Kotlin simplifies exception handling by leveraging Kotlin's unchecked exceptions, eliminating the need for explicit exception declarations. When an error occurs during an AWS service call, the SDK throws the appropriate exception, which can be caught and managed as needed.
