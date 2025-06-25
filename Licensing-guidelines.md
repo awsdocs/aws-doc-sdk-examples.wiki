@@ -4,5 +4,6 @@ license text is provided in the `LICENSE` file accompanying this repository.
 
 Please include the following licensing text as a comment at top of all possible files:
 
-*Copyright Amazon.com, Inc. or its affiliates. All Rights Reserved.
-SPDX-License-Identifier: Apache-2.0*
+`Copyright Amazon.com, Inc. or its affiliates. All Rights Reserved.`
+
+`SPDX-License-Identifier: Apache-2.0`
