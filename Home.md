@@ -3,6 +3,7 @@
 *  [Code comment guidelines](https://github.com/awsdocs/aws-doc-sdk-examples/wiki/Code-comment-guidelines)
 *  [Sample files guidelines](https://github.com/awsdocs/aws-doc-sdk-examples/wiki/Sample-files-guidelines)
 *  [Cross-service example guidelines](https://github.com/awsdocs/aws-doc-sdk-examples/wiki/Cross-service-example-guidelines)
+*  [Licensing guidelines](https://github.com/awsdocs/aws-doc-sdk-examples/wiki/licensing-guidelines)
 *  [README templates](https://github.com/awsdocs/aws-doc-sdk-examples/wiki/README-templates)
       *  [Service level README templates](https://github.com/awsdocs/aws-doc-sdk-examples/wiki/Service-level-README-template)
       *  [Language level README templates](https://github.com/awsdocs/aws-doc-sdk-examples/wiki/Language-level-README-template)
