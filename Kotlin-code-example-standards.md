@@ -9,7 +9,7 @@ Code examples that use the Kotlin client must be defined as suspend functions to
 ```
 
 suspend fun createMap(mapName: String): String {
-    LocationClient { region = "us-east-1" }.use { client ->
+    LocationClient.fromEnvironment { region = "us-east-1" }.use { client ->
         val response = client.createMap {
             this.mapName = mapName
             description = "A map created using the Kotlin SDK"
@@ -17,7 +17,7 @@ suspend fun createMap(mapName: String): String {
                 style = "VectorEsriNavigation"
             }
         }
-        return response.mapArn ?: throw IllegalStateException("Map ARN was not returned")
+        return response.mapArn 
     }
 }
 
