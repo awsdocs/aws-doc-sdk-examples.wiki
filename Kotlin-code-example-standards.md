@@ -6,25 +6,23 @@ This document summarizes important points for writing and reviewing code example
 
 Service folders with examples should follow the common structure that uses folders for Actions, Scenarios, and Tests, with a top level Gradle build file.
 
-Code examples that use a Kotlin client should follow the Client Builder Pattern, which is a common design pattern used with Kotlin. In addition, the method that uses the Kotlin client has to be a suspend function that adheres to Kotlin coroutine functionality.
+Code examples that use the Kotlin client must be defined as suspend functions to support Kotlin coroutines and asynchronous execution.
 
 ```
+
 suspend fun createMap(mapName: String): String {
-    val configuration = MapConfiguration {
-        style = "VectorEsriNavigation"
-    }
-
-    val mapRequest = CreateMapRequest {
-        this.mapName = mapName
-        this.configuration = configuration
-        description = "A map created using the Kotlin SDK"
-    }
-
-    LocationClient { region = "us-east-1" }.use  { client ->
-        val response = client.createMap(mapRequest)
-        return response.mapArn
+    LocationClient { region = "us-east-1" }.use { client ->
+        val response = client.createMap {
+            this.mapName = mapName
+            description = "A map created using the Kotlin SDK"
+            configuration = MapConfiguration {
+                style = "VectorEsriNavigation"
+            }
+        }
+        return response.mapArn ?: throw IllegalStateException("Map ARN was not returned")
     }
 }
+
 ```
 
 The use block is good when you know you need to run a block of code and then definitely close the client. If your code only ever executes a single call on a client then this style is appropriate. If you need to make multiple calls (for example, a Basics scenario where multiple operations are invoked), the this pattern would not be appropriate.
