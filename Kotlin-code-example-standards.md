@@ -4,8 +4,6 @@ This document summarizes important points for writing and reviewing code example
 
 ## General Structure
 
-Service folders with examples should follow the common structure that uses folders for Actions, Scenarios, and Tests, with a top level Gradle build file.
-
 Code examples that use the Kotlin client must be defined as suspend functions to support Kotlin coroutines and asynchronous execution.
 
 ```
