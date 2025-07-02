@@ -27,7 +27,15 @@ suspend fun createMap(mapName: String): String {
 }
 ```
 
-The AWS SDK for Kotlin simplifies exception handling by leveraging Kotlin's unchecked exceptions, eliminating the need for explicit exception declarations. When an error occurs during an AWS service call, the SDK throws the appropriate exception, which can be caught and managed as needed.
+The use block is good when you know you need to run a block of code and then definitely close the client. If your code only ever executes a single call on a client then this style is appropriate. If you need to make multiple calls (for example, a Basics scenario where multiple operations are invoked), the this pattern would not be appropriate.
+
+In this situation, you can declare a service client like.
+
+```
+val client = LocationClient.fromEnvironment { ... }
+
+```
+Using fromEnvironment is preferable to manual client construction.
 
 Examples should use JDK 17+ and string interpolation ($repoName).
 
@@ -46,25 +54,24 @@ val instructions = """
    docker run --rm $accountId.dkr.ecr.us-east-1.amazonaws.com/$repoName:$localImageName
 """
 ```
-Methods should provide [JavaDoc](https://www.oracle.com/technical-resources/articles/java/javadoc-tool.html) details that provides a summary, parameter, and return type below the snippet tag. 
-
-```
-/**
- * Retrieves the repository URI for the specified repository name.
- *
- * @param repoName the name of the repository to retrieve the URI for.
- * @return the repository URI for the specified repository name.
- */
-suspend fun getRepositoryURI(repoName: String?): String? {
-```
 
 When a service is added or updated, update the Kotlin Github repo so it will be included in the build/lint/format and Weathertop tests.
 
-New scenarios should have two classes. One class that uses main() controls the flow of the program. The other class, which is the Action class contains Kotlin SDK method calls. 
+We're creating explicit request objects (CreateMapRequest) and nested data (MapConfiguration) rather than using the full DSL syntax. This is pretty verbose and not what most Kotlin users will expect given how other Kotlin frameworks are built/documented. Examples should generally favor more concise, idiomatic invocations.
 
-You can create Request objects separately for service method calls. 
+```
+suspend fun createMap(mapName: String): String
+    val response = locationClient.createMap {
+        this.mapName = mapName
+        description = "A map created using the Kotlin SDK"
+        configuration {
+            style = "VectorEsriNavigation"
+        }
+    }
 
-Use parameterized values for any AWS database query operations. (See the Redshift scenario as an example). 
+    return response.mapArn
+}
+```
 
 Import statements should not include any unused imports, wildcards, and be ordered alphabetically.
 
@@ -83,7 +90,7 @@ Integration tests should be marked with @Order(1) for ordering tests and use run
 ```
    @Test
     @Tag("IntegrationTest")
-    @Order(2)
+    @Order(1)
     fun testHello() =
         runBlocking {
             listImageTags(repoName)
