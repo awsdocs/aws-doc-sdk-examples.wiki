@@ -11,6 +11,7 @@
       *  [Single cross-service level README templates](https://github.com/awsdocs/aws-doc-sdk-examples/wiki/single-cross-service-level-README-template)
 *  [Code example standards](https://github.com/awsdocs/aws-doc-sdk-examples/wiki/Code-example-standards)
       *  [General standards](https://github.com/awsdocs/aws-doc-sdk-examples/wiki/general-code-example-standards)
+      *  [CPP code example standards](https://github.com/awsdocs/aws-doc-sdk-examples/wiki/cpp-code-example-standards)
       *  [.NET code example standards](https://github.com/awsdocs/aws-doc-sdk-examples/wiki/.NET-code-example-standards)
       *  [Go code example standards](https://github.com/awsdocs/aws-doc-sdk-examples/wiki/Go-code-example-standards)
       *  [Kotlin code example standards](https://github.com/awsdocs/aws-doc-sdk-examples/wiki/Kotlin-code-example-standards)
