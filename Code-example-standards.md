@@ -1,6 +1,7 @@
 The following standards are recommended for examples added to this repo. Adhering to these standards will help your submissions' approval by the Code Examples team. See [How we prioritize contributions and requests](https://github.com/awsdocs/aws-doc-sdk-examples/wiki/About-the-AWS-SDK-Code-Examples-repo#how-we-prioritize-contributions-and-requests) for more information.
 
 * [General standards](https://github.com/awsdocs/aws-doc-sdk-examples/wiki/general-code-example-standards)
+* [CPP code example standards](https://github.com/awsdocs/aws-doc-sdk-examples/wiki/cpp-code-example-standards)
 * [.Net code example standards](https://github.com/awsdocs/aws-doc-sdk-examples/wiki/.Net-code-example-standards)
 * [Go code example standards](https://github.com/awsdocs/aws-doc-sdk-examples/wiki/Go-code-example-standards)
 * [Kotlin code example standards](https://github.com/awsdocs/aws-doc-sdk-examples/wiki/Kotlin-code-example-standards)
