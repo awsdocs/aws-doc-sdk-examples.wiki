@@ -169,7 +169,8 @@ Java methods should provide [JavaDoc](https://www.oracle.com/technical-resources
 public String createECRRepository(String repoName) {
 ```
 
-Java Hello Service examples use the Async clients and where available, use Paginator method calls. 
+### Hello Examples
+Java Hello Service examples can use Sync clients and where available, use Paginator method calls. 
 
 ```
  public static List<JobSummary> listJobs(String jobQueue) {
