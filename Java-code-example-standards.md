@@ -7,10 +7,9 @@ This document summarizes important points for writing and reviewing code example
 
 Service folders with examples should follow the common structure that uses folders for Actions, Scenarios, and Tests, with a top level POM file.
 
-### Scenario examples
-For all scenario example, the code examples should use the Java Async client. The following code demonstrates how to 
-perform asynchronous service calls. The method returns a `CompletableFuture` 
-object to the calling code where it gets the value or handles the error. 
+### Scenario Examples
+
+Scenario code examples should use the Java Async client. These examples demonstrate how to perform asynchronous service calls, where each method returns a CompletableFuture. The calling code can then retrieve the result using .join() or handle errors via exception handling, allowing for non-blocking, scalable interactions with AWS services. 
 
 ### Example of a service call that uses `CompletableFuture#whenComplete`
 
