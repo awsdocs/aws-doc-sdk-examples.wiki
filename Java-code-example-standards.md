@@ -7,7 +7,8 @@ This document summarizes important points for writing and reviewing code example
 
 Service folders with examples should follow the common structure that uses folders for Actions, Scenarios, and Tests, with a top level POM file.
 
-For all scenarios, code examples should use the Java Async client. The following code demonstrates how to 
+### Scenario examples
+For all scenario example, the code examples should use the Java Async client. The following code demonstrates how to 
 perform asynchronous service calls. The method returns a `CompletableFuture` 
 object to the calling code where it gets the value or handles the error. 
 
@@ -47,7 +48,7 @@ Use the `CompletableFuture#whenComplete()` method as the final completion stage 
             .thenApply(response -> response.mapArn()); // Return the map ARN
     }
 ```
-
+### Waiters
 When the AWS SDK for Java SDK support Waiters, use them. 
 
 ```
@@ -111,6 +112,8 @@ public CompletableFuture<String> createSecurityGroupAsync(String groupName, Stri
     }
 
 ```
+
+### Paginators 
 Example usage of paginators as per the general standards. 
 ```
 public CompletableFuture<Void> listAllObjectsAsync(String bucketName) {
@@ -132,7 +135,8 @@ public CompletableFuture<Void> listAllObjectsAsync(String bucketName) {
     }
 ```
 
-Examples should use JDK 17+ and use a Java Text blocks for large amount of text. Single sentences can still use System.out.println(). 
+### Text blocks 
+Examples should use JDK 17+ and use a Java Text blocks for large amount of text. . 
 
 ```
 logger.info("""
@@ -153,7 +157,7 @@ logger.info("""
            Let's get started...
           """);
 ```
-
+### Comments
 Java methods should provide [JavaDoc](https://www.oracle.com/technical-resources/articles/java/javadoc-tool.html) details that provides a summary, parameters, exceptions, and return type below the snippet tag. 
 
 ```
@@ -173,60 +177,139 @@ public String createECRRepository(String repoName) {
 Java Hello Service examples can use Sync clients and where available, use Paginator method calls. 
 
 ```
- public static List<JobSummary> listJobs(String jobQueue) {
-        if (jobQueue == null || jobQueue.isEmpty()) {
-            throw new IllegalArgumentException("Job queue cannot be null or empty");
+ public static void listRecentFindings(Inspector2Client inspectorClient) {
+        final int MAX_FINDINGS = 10;
+        int totalLogged = 0;
+
+        try {
+            // Build initial request with page size
+            ListFindingsRequest request = ListFindingsRequest.builder()
+                    .maxResults(MAX_FINDINGS)
+                    .build();
+
+            // Paginator returns an iterable over responses
+            ListFindingsIterable responses = inspectorClient.listFindingsPaginator(request);
+
+            for (ListFindingsResponse response : responses) {
+                List<Finding> findings = response.findings();
+                if (findings == null || findings.isEmpty()) {
+                    continue;
+                }
+
+                for (Finding finding : findings) {
+                    if (totalLogged >= MAX_FINDINGS) {
+                        break;
+                    }
+
+                    logger.info("   Title: {}", finding.title());
+                    logger.info("   Severity: {}", finding.severity());
+                    logger.info("   Status: {}", finding.status());
+                    logger.info("   Last Observed: {}", finding.lastObservedAt());
+                    logger.info("");
+
+                    totalLogged++;
+                }
+
+                if (totalLogged >= MAX_FINDINGS) {
+                    break;
+                }
+            }
+
+            if (totalLogged == 0) {
+                logger.info(" No findings found.");
+            } else {
+                logger.info(" Displayed {} recent finding(s).", totalLogged);
+            }
+
+        } catch (Inspector2Exception e) {
+            logger.info(" Error listing findings: {}", e.awsErrorDetails().errorMessage());
         }
-
-        ListJobsRequest listJobsRequest = ListJobsRequest.builder()
-            .jobQueue(jobQueue)
-            .jobStatus(JobStatus.SUCCEEDED)  // Filter jobs by status
-            .build();
-
-        List<JobSummary> jobSummaries = new ArrayList<>();
-        ListJobsPublisher listJobsPaginator = getAsyncClient().listJobsPaginator(listJobsRequest);
-        CompletableFuture<Void> future = listJobsPaginator.subscribe(response -> {
-            jobSummaries.addAll(response.jobSummaryList());
-        });
-
-        future.join();
-        return jobSummaries;
     }
 
 ```
-
-When a service is added or updated, update the Java V2 Github repo so it will be included in the build/lint/format and Weathertop tests.
+### Scenarios classes 
+When a service is added or updated, update the Java V2 Github repo so it will be included in the build/lint/format and Weathertop application.
 
 New scenarios should have two classes. One class that uses main() controls the flow of the program. The other class, which is the Action class contains SDK method calls that uses the Async Java client.
  
 You can create Request objects separately for service method calls. You can also use lambda expressions if you feel that makes sense for the example.
 
+### AWS database query operations
 Use parameterized values for any AWS database query operations. (See the Redshift scenario as an example).
 
+### Import statements
 Import statements should not include any unused imports, wildcards, and be ordered alphabetically.
 
-All Java code examples should be lintered using Checkstyle.
+### Java Integration Tests
 
-Java tests must use @TestInstance and @TestMethodOrder JUNT annotations. 
+#### Annotations
+
+Use @Test to mark test methods.
+
+Tag integration tests with @Tag("IntegrationTest").
+
+Use @Order(n) to control test execution order (e.g., @Order(1) for the first test).
+
+Exception Handling
+
+Wrap the test code inside assertDoesNotThrow() to ensure that the code executes without throwing exceptions:
 
 ```
-@TestInstance(TestInstance.Lifecycle.PER_METHOD)
-@TestMethodOrder(MethodOrderer.OrderAnnotation.class)
-public class AWSPolly
-```
-
-Integration tests should be marked with @Tag("IntegrationTest"). Also, use  @Order(1) for ordering tests.
-
-```
-    @Test
+ @Test
     @Tag("IntegrationTest")
     @Order(1)
-    public void describeVoicesSample() {
-        assertDoesNotThrow(() ->DescribeVoicesSample.describeVoice(polly));
-        logger.info("describeVoicesSample test passed");
+    public void testHelloService() {
+        assertDoesNotThrow(() -> {
+            HelloInspector.checkAccountStatus(inspector);
+            HelloInspector.listRecentFindings(inspector);
+            HelloInspector.showUsageTotals(inspector);
+        });
+        logger.info("Test 1 passed");
     }
 ```
 
+Name test methods descriptively to indicate what is being tested (e.g., testInspectorActionsIntegration() for action-level integration).
+
+
+```
+   @Test
+    @Tag("IntegrationTest")
+    @Order(2)
+    public void testInspectorActionsIntegration() {
+        assertDoesNotThrow(() -> {
+            int maxResults = 10;
+
+            String filterName = "suppress-low-severity-" + System.currentTimeMillis();
+
+            inspectorActions.getAccountStatusAsync().join();
+
+            inspectorActions.enableInspectorAsync(null).join();
+
+            inspectorActions.listFindingsAsync(maxResults, null).join();
+
+            maxResults = 5;
+            inspectorActions.listCoverageAsync(maxResults).join();
+
+            String filterARN = inspectorActions.createLowSeverityFilterAsync(filterName,"Suppress low severity findings for demo purposes").join();
+
+            // Assert it returned a valid ARN
+            assertNotNull(filterARN, "Filter ARN should not be null");
+            assertFalse(filterARN.isBlank(), "Filter ARN should not be empty");
+
+            inspectorActions.listFiltersAsync(10).join();
+
+            inspectorActions.listUsageTotalsAsync(null, 10).join();
+
+            inspectorActions.listCoverageStatisticsAsync().join();
+
+            inspectorActions.deleteFilterAsync(filterARN).join();
+        });
+
+        logger.info("Test 2 passed");
+    }
+```
+
+### Maven dependency management 
 Use Maven/POM for dependency management.
 
  Recommend keeping dependencies up-to-date and following best practices for dependency management. That is, every 3-4 months - update the Java SDK build. 
