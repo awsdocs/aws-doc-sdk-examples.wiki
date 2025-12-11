@@ -7,6 +7,61 @@ This document summarizes important points for writing and reviewing code example
 
 Service folders with examples should follow the common structure that uses folders for Actions, Scenarios, and Tests, with a top level POM file.
 
+### Hello Examples
+Java Hello Service examples can use Sync clients and where available, use Paginator method calls. 
+
+```
+ public static void listRecentFindings(Inspector2Client inspectorClient) {
+        final int MAX_FINDINGS = 10;
+        int totalLogged = 0;
+
+        try {
+            // Build initial request with page size
+            ListFindingsRequest request = ListFindingsRequest.builder()
+                    .maxResults(MAX_FINDINGS)
+                    .build();
+
+            // Paginator returns an iterable over responses
+            ListFindingsIterable responses = inspectorClient.listFindingsPaginator(request);
+
+            for (ListFindingsResponse response : responses) {
+                List<Finding> findings = response.findings();
+                if (findings == null || findings.isEmpty()) {
+                    continue;
+                }
+
+                for (Finding finding : findings) {
+                    if (totalLogged >= MAX_FINDINGS) {
+                        break;
+                    }
+
+                    logger.info("   Title: {}", finding.title());
+                    logger.info("   Severity: {}", finding.severity());
+                    logger.info("   Status: {}", finding.status());
+                    logger.info("   Last Observed: {}", finding.lastObservedAt());
+                    logger.info("");
+
+                    totalLogged++;
+                }
+
+                if (totalLogged >= MAX_FINDINGS) {
+                    break;
+                }
+            }
+
+            if (totalLogged == 0) {
+                logger.info(" No findings found.");
+            } else {
+                logger.info(" Displayed {} recent finding(s).", totalLogged);
+            }
+
+        } catch (Inspector2Exception e) {
+            logger.info(" Error listing findings: {}", e.awsErrorDetails().errorMessage());
+        }
+    }
+
+```
+
 ### Scenario Examples
 
 Scenario code examples should use the Java Async client. These examples demonstrate how to perform asynchronous service calls, where each method returns a CompletableFuture. The calling code can then retrieve the result using .join() or handle errors via exception handling, allowing for non-blocking, scalable interactions with AWS services. 
@@ -172,60 +227,7 @@ Java methods should provide [JavaDoc](https://www.oracle.com/technical-resources
 public String createECRRepository(String repoName) {
 ```
 
-### Hello Examples
-Java Hello Service examples can use Sync clients and where available, use Paginator method calls. 
 
-```
- public static void listRecentFindings(Inspector2Client inspectorClient) {
-        final int MAX_FINDINGS = 10;
-        int totalLogged = 0;
-
-        try {
-            // Build initial request with page size
-            ListFindingsRequest request = ListFindingsRequest.builder()
-                    .maxResults(MAX_FINDINGS)
-                    .build();
-
-            // Paginator returns an iterable over responses
-            ListFindingsIterable responses = inspectorClient.listFindingsPaginator(request);
-
-            for (ListFindingsResponse response : responses) {
-                List<Finding> findings = response.findings();
-                if (findings == null || findings.isEmpty()) {
-                    continue;
-                }
-
-                for (Finding finding : findings) {
-                    if (totalLogged >= MAX_FINDINGS) {
-                        break;
-                    }
-
-                    logger.info("   Title: {}", finding.title());
-                    logger.info("   Severity: {}", finding.severity());
-                    logger.info("   Status: {}", finding.status());
-                    logger.info("   Last Observed: {}", finding.lastObservedAt());
-                    logger.info("");
-
-                    totalLogged++;
-                }
-
-                if (totalLogged >= MAX_FINDINGS) {
-                    break;
-                }
-            }
-
-            if (totalLogged == 0) {
-                logger.info(" No findings found.");
-            } else {
-                logger.info(" Displayed {} recent finding(s).", totalLogged);
-            }
-
-        } catch (Inspector2Exception e) {
-            logger.info(" Error listing findings: {}", e.awsErrorDetails().errorMessage());
-        }
-    }
-
-```
 ### Scenarios classes 
 When a service is added or updated, update the Java V2 Github repo so it will be included in the build/lint/format and Weathertop application.
 
