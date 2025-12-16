@@ -64,7 +64,76 @@ Java Hello Service examples can use Sync clients and where available, use Pagina
 
 ### Scenario Examples
 
-Scenario code examples should use the Java Async client. These examples demonstrate how to perform asynchronous service calls, where each method returns a CompletableFuture. The calling code can then retrieve the result using .join() or handle errors via exception handling, allowing for non-blocking, scalable interactions with AWS services. 
+Scenario code examples should use the Java Async client. These examples demonstrate how to perform asynchronous service calls, where each method returns a CompletableFuture. The calling code can then retrieve the result using .join() or handle errors via exception handling, allowing for non-blocking, scalable interactions with AWS services.
+
+A well-structured scenario should follow this pattern:
+
+Main entry point (main)
+
+Calls the scenario runner method and handles any high-level exceptions.
+
+Scenario runner (runScenario)
+
+Encapsulates the step-by-step execution of the scenario.
+
+Calls the individual service operations in sequence.
+
+Wraps all steps in a try/catch/finally to ensure proper cleanup in case of errors.
+
+Service operations are located in a separate class (ie, InspectorActions)
+
+All AWS service operations are implemented in a separate helper class. This class manages the service client using a singleton pattern, typically exposed through a method named getAsyncClient().
+
+```
+private static Inspector2AsyncClient getAsyncClient() {
+        if (inspectorAsyncClient == null) {
+            SdkAsyncHttpClient httpClient = NettyNioAsyncHttpClient.builder()
+                    .maxConcurrency(100)
+                    .connectionTimeout(Duration.ofSeconds(60))
+                    .readTimeout(Duration.ofSeconds(60))
+                    .writeTimeout(Duration.ofSeconds(60))
+                    .build();
+
+            ClientOverrideConfiguration overrideConfig = ClientOverrideConfiguration.builder()
+                    .apiCallTimeout(Duration.ofMinutes(2))
+                    .apiCallAttemptTimeout(Duration.ofSeconds(90))
+                    .retryStrategy(RetryMode.STANDARD)
+                    .build();
+
+            inspectorAsyncClient = Inspector2AsyncClient.builder()
+                    .httpClient(httpClient)
+                    .overrideConfiguration(overrideConfig)
+                    .build();
+        }
+        return inspectorAsyncClient;
+    }
+```
+
+Each method is asynchronous, returning a CompletableFuture.
+
+The scenario runner calls these methods via .join() to retrieve results synchronously for step-by-step demonstrations.
+
+Example structure:
+
+```
+Main.java
+ └─ main() → runScenario(inspectorActions)
+     └─ runScenario() calls multiple async service operations
+         └─ InspectorActions.java (or ServiceActions.java)
+             ├─ getAccountStatusAsync()
+             ├─ enableInspectorAsync()
+             ├─ listFindingsAsync()
+             └─ other service calls…
+
+```
+
+Benefits of this pattern:
+
+Separation of concerns: scenario logic is distinct from service logic.
+
+Robust error handling: cleanup and exception propagation can be centralized in runScenario.
+
+Async-friendly: uses the async client consistently while allowing step-by-step flow in demos.
 
 ### Example of a service call that uses `CompletableFuture#whenComplete`
 
@@ -105,7 +174,7 @@ Use the `CompletableFuture#whenComplete()` method as the final completion stage 
 
 ### Exception Handling in Scenarios
 
-When implementing scenario methods such as runScenario(), follow these best practices for exception handling and resource cleanup:
+When implementing scenario methods, follow these best practices for exception handling and resource cleanup:
 
 Wrap the entire runScenario method in a try/catch/finally block.
 
@@ -113,7 +182,7 @@ The try block contains all normal scenario steps (API calls, logging, user promp
 
 The catch block logs any exceptions that occur during execution.
 
-Exceptions should be rethrown after logging to propagate them up the call stack, allowing higher-level handlers to react appropriately.
+Exceptions are rethrown after logging to propagate them up the call stack, allowing higher-level handlers to react appropriately.
 
 Track resources that require cleanup
 
@@ -121,19 +190,17 @@ Any resource created during the scenario (e.g., filters, enabled Inspector state
 
 These variables are used in the finally block to ensure cleanup occurs, even if an exception is thrown before the scenario completes.
 
-Perform cleanup in the finally block
+### Perform cleanup in the finally block
 
-Delete temporary resources (filters) and reset service state (disable Inspector) to avoid leaving test artifacts in the user account.
+Delete temporary resources (ie, filters) and reset service state (disable Inspector) to avoid leaving AWS artifacts in the user account.
 
 Each cleanup operation should have its own try/catch to prevent cleanup failures from masking the original exception.
 
-Propagation of exceptions
+### Propagation of exceptions
 
 Any exception thrown during scenario execution should not be swallowed.
 
-After performing cleanup in the finally block, the exception should either be rethrown or wrapped in a CompletionException if using async methods, ensuring calling methods are aware of the failure.
-
-Example pattern for runScenario().
+After performing cleanup in the finally block, the exception should either be rethrown ensuring calling methods are aware of the failure. Example pattern for runScenario().
 
 ```
 public static void runScenario(InspectorActions actions) {
