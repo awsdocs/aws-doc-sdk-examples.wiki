@@ -70,9 +70,7 @@ A well-structured scenario should follow this pattern:
 
 Main entry point (main)
 
-Calls the scenario runner method and handles any high-level exceptions.
-
-Scenario runner (runScenario)
+Calls the scenario runner method named runScenario(), and handles any high-level exceptions.
 
 Encapsulates the step-by-step execution of the scenario.
 
