@@ -8,7 +8,7 @@ This document summarizes important points for writing and reviewing code example
 Service folders with examples should follow the common structure that uses folders for Actions, Scenarios, and Tests, with a top level POM file.
 
 ### Hello Examples
-Java Hello Service examples can use Sync clients and where available, use Paginator method calls. 
+Java Hello Service examples can use Sync clients and where available, use Paginator method calls. Typically, a Hello program should show usage of a single operation.
 
 ```
  public static void listRecentFindings(Inspector2Client inspectorClient) {
@@ -102,6 +102,72 @@ Use the `CompletableFuture#whenComplete()` method as the final completion stage 
             .thenApply(response -> response.mapArn()); // Return the map ARN
     }
 ```
+
+### Exception Handling in Scenarios
+
+When implementing scenario methods such as runScenario(), follow these best practices for exception handling and resource cleanup:
+
+Wrap the entire runScenario method in a try/catch/finally block.
+
+The try block contains all normal scenario steps (API calls, logging, user prompts).
+
+The catch block logs any exceptions that occur during execution.
+
+Exceptions should be rethrown after logging to propagate them up the call stack, allowing higher-level handlers to react appropriately.
+
+Track resources that require cleanup
+
+Any resource created during the scenario (e.g., filters, enabled Inspector state) should be tracked using local variables (filterArn, inspectorEnabled).
+
+These variables are used in the finally block to ensure cleanup occurs, even if an exception is thrown before the scenario completes.
+
+Perform cleanup in the finally block
+
+Delete temporary resources (filters) and reset service state (disable Inspector) to avoid leaving test artifacts in the user account.
+
+Each cleanup operation should have its own try/catch to prevent cleanup failures from masking the original exception.
+
+Propagation of exceptions
+
+Any exception thrown during scenario execution should not be swallowed.
+
+After performing cleanup in the finally block, the exception should either be rethrown or wrapped in a CompletionException if using async methods, ensuring calling methods are aware of the failure.
+
+Example pattern for runScenario().
+
+```
+public static void runScenario(InspectorActions actions) {
+    String filterArn = null;
+    boolean inspectorEnabled = false;
+
+    try {
+        // Step 1–9: scenario operations
+        // e.g., enable Inspector, create filters, list findings, etc.
+    } catch (Exception ex) {
+        logger.error("Scenario encountered an error: {}", ex.getMessage(), ex);
+        throw ex; // propagate the exception
+    } finally {
+        // Cleanup temporary resources
+        if (filterArn != null) {
+            try {
+                actions.deleteFilterAsync(filterArn).join();
+                logger.info("Cleanup: Filter deleted.");
+            } catch (Exception e) {
+                logger.warn("Failed to delete filter during cleanup: {}", e.getMessage(), e);
+            }
+        }
+        if (inspectorEnabled) {
+            try {
+                actions.disableInspectorAsync(null).join();
+                logger.info("Cleanup: Inspector disabled.");
+            } catch (Exception e) {
+                logger.warn("Failed to disable Inspector during cleanup: {}", e.getMessage(), e);
+            }
+        }
+    }
+}
+```
+
 ### Waiters
 When the AWS SDK for Java SDK support Waiters, use them. 
 
