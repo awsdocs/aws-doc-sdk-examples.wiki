@@ -80,9 +80,7 @@ Calls the individual service operations in sequence.
 
 Wraps all steps in a try/catch/finally to ensure proper cleanup in case of errors.
 
-Service operations are located in a separate class (ie, InspectorActions)
-
-All AWS service operations are implemented in a separate helper class. This class manages the service client using a singleton pattern, typically exposed through a method named getAsyncClient().
+Service operations are located in a separate class (ie, InspectorActions). This class manages the service client using a singleton pattern, typically exposed through a method named getAsyncClient().
 
 ```
 private static Inspector2AsyncClient getAsyncClient() {
